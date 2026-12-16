@@ -1,0 +1,51 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: fraudgraph-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-fraudgraph}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fraudgraph_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-fraudgraph}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-fraudgraph} -d ${POSTGRES_DB:-fraudgraph}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: fraudgraph-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_NAME: "FraudGraph AI"
+      APP_ENV: ${APP_ENV:-development}
+      EXECUTION_PROFILE: advanced
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-fraudgraph}:${POSTGRES_PASSWORD:-fraudgraph_dev_password}@postgres:5432/${POSTGRES_DB:-fraudgraph}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-CHANGE_ME_DEV_ONLY_REPLACE_WITH_64_CHAR_RANDOM_SECRET}
+      CORS_ORIGINS: http://localhost:5173,http://localhost:3000
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:8000
+    container_name: fraudgraph-frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  pg_data:
