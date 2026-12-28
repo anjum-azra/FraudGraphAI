@@ -55,3 +55,4 @@ class AuditService:
     ) -> tuple[list[AuditLog], int]:
         """Return paginated audit records."""
         return self.repo.list_logs(limit=limit, offset=offset, action=action, outcome=outcome)
+

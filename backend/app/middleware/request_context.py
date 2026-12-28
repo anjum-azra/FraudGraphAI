@@ -79,3 +79,4 @@ class RequestContextMiddleware(BaseHTTPMiddleware):
         )
         request_id_ctx.reset(token)
         return response
+

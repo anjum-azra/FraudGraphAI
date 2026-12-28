@@ -60,6 +60,16 @@
 | `POST` | `/users` | `admin` | Create user with assigned role. |
 | `PATCH` | `/users/{user_id}` | `admin` | Update role or `is_active` status (audited). |
 
+### 3.2A Dataset Intelligence & Artifacts (Read-Only, Module 2)
+| Method | Path | Role | Description |
+|---|---|---|---|
+| `GET` | `/datasets/status` | Auth | Processing state, dataset provenance, checksum, profile, and available artifact flags. |
+| `GET` | `/datasets/summary` | Auth | Generated EDA overview, class imbalance, amount stats, and initial graph exploration summary. |
+| `GET` | `/datasets/quality` | Auth | Data quality validation counts, missing/duplicate findings, and simulator balance observations. |
+| `GET` | `/datasets/transaction-types` | Auth | Per-type transaction counts, amounts, fraud counts, and within-type fraud rates. |
+| `GET` | `/datasets/temporal-analysis` | Auth | Hourly simulated `step` volume, fraud frequency, fraud rate, and type trend series. |
+| `GET` | `/datasets/splits` | Auth | Chronological train/validation/test split boundaries, record counts, and fraud distribution. |
+
 ### 3.3 Transaction Ingestion & Replay Simulator
 | Method | Path | Role | Description |
 |---|---|---|---|

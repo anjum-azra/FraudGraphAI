@@ -55,7 +55,11 @@ class UserService:
             actor=actor,
             actor_username=actor.username if actor else "cli",
             actor_role=actor.role if actor else "system",
-            details={"username": created.username, "role": created.role, "is_active": created.is_active},
+            details={
+                "username": created.username,
+                "role": created.role,
+                "is_active": created.is_active,
+            },
             ip_address=ip_address,
         )
         return created

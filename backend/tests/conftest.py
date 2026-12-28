@@ -71,10 +71,28 @@ def db_session_factory(client: TestClient) -> sessionmaker[Session]:
 def seeded_users(db_session_factory: sessionmaker[Session]) -> dict[str, dict[str, str]]:
     """Seed one active admin, analyst, auditor, and one disabled user into the test DB."""
     users_spec = [
-        ("admin_user", "admin@fraudgraph.local", "AdminPass!1234", UserRole.ADMIN.value, True),
-        ("analyst_user", "analyst@fraudgraph.local", "AnalystPass!1234", UserRole.ANALYST.value, True),
-        ("auditor_user", "auditor@fraudgraph.local", "AuditorPass!1234", UserRole.AUDITOR.value, True),
-        ("disabled_user", "disabled@fraudgraph.local", "DisabledPass!123", UserRole.ANALYST.value, False),
+        ("admin_user", "admin@example.com", "AdminPass!1234", UserRole.ADMIN.value, True),
+        (
+            "analyst_user",
+            "analyst@example.com",
+            "AnalystPass!1234",
+            UserRole.ANALYST.value,
+            True,
+        ),
+        (
+            "auditor_user",
+            "auditor@example.com",
+            "AuditorPass!1234",
+            UserRole.AUDITOR.value,
+            True,
+        ),
+        (
+            "disabled_user",
+            "disabled@example.com",
+            "DisabledPass!123",
+            UserRole.ANALYST.value,
+            False,
+        ),
     ]
     created: dict[str, dict[str, str]] = {}
     with db_session_factory() as session:
@@ -96,3 +114,4 @@ def seeded_users(db_session_factory: sessionmaker[Session]) -> dict[str, dict[st
             }
         session.commit()
     return created
+

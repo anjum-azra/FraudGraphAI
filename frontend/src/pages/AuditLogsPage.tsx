@@ -84,9 +84,7 @@ export function AuditLogsPage() {
                   {entry.resource_type}
                   {entry.resource_id ? `:${entry.resource_id.slice(0, 12)}` : ""}
                 </td>
-                <td className="px-4 py-3 font-mono text-slate-500">
-                  {entry.request_id ?? "—"}
-                </td>
+                <td className="px-4 py-3 font-mono text-slate-500">{entry.request_id ?? "—"}</td>
               </tr>
             ))}
           </tbody>

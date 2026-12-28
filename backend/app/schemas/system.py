@@ -62,3 +62,4 @@ class WorkspaceSummaryResponse(BaseModel):
     available_capabilities: list[str]
     notice: str
     timestamp: datetime
+

@@ -55,3 +55,4 @@ def readiness(
             content=payload.model_dump(mode="json"),
         )
     return payload
+

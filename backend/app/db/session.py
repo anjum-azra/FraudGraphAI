@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Generator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -62,7 +63,7 @@ def create_session_factory(engine: Engine) -> sessionmaker[Session]:
 
 
 def session_scope(session_factory: sessionmaker[Session]) -> Generator[Session, None, None]:
-    """Yield a transactional database session that rolls back on error."""
+    """Yield a transactional database session that rolls back on error (for FastAPI Depends)."""
     session = session_factory()
     try:
         yield session
@@ -72,6 +73,12 @@ def session_scope(session_factory: sessionmaker[Session]) -> Generator[Session, 
         raise
     finally:
         session.close()
+
+
+@contextmanager
+def transaction_scope(session_factory: sessionmaker[Session]) -> Generator[Session, None, None]:
+    """Context manager yielding a transactional database session for scripts/services."""
+    yield from session_scope(session_factory)
 
 
 def check_database_connectivity(session_factory: sessionmaker[Session]) -> tuple[bool, str | None]:
@@ -84,3 +91,4 @@ def check_database_connectivity(session_factory: sessionmaker[Session]) -> tuple
         return False, exc.__class__.__name__
     finally:
         session.close()
+

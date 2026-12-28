@@ -8,8 +8,7 @@ export function LoginPage() {
   const { isAuthenticated, login, sessionNotice, clearSessionNotice } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const redirectTarget =
-    (location.state as { from?: string } | null)?.from || "/";
+  const redirectTarget = (location.state as { from?: string } | null)?.from || "/";
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -54,9 +53,7 @@ export function LoginPage() {
           </div>
           <div>
             <h1 className="text-lg font-semibold text-slate-100">FraudGraph AI</h1>
-            <p className="text-xs text-slate-400">
-              Explainable Graph Risk Intelligence Platform
-            </p>
+            <p className="text-xs text-slate-400">Explainable Graph Risk Intelligence Platform</p>
           </div>
         </div>
 

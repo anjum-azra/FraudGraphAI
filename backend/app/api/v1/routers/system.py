@@ -90,3 +90,4 @@ def get_analyst_workspace_summary(
         ),
         timestamp=utc_now(),
     )
+

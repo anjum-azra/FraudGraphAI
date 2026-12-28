@@ -5,13 +5,7 @@ import { Link } from "react-router-dom";
 import { apiClient } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 
-export function TopBar({
-  title,
-  onOpenSidebar,
-}: {
-  title: string;
-  onOpenSidebar: () => void;
-}) {
+export function TopBar({ title, onOpenSidebar }: { title: string; onOpenSidebar: () => void }) {
   const { user, logout, backendReachable } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
 

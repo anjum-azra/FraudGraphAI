@@ -31,7 +31,9 @@ export function AppRoutes() {
         <Route element={<AppShell />}>
           <Route path="/" element={<OverviewPage />} />
           <Route path="/settings" element={<SettingsPage />} />
-          <Route element={<ProtectedRoute allowedRoles={["auditor", "lead_investigator", "admin"]} />}>
+          <Route
+            element={<ProtectedRoute allowedRoles={["auditor", "lead_investigator", "admin"]} />}
+          >
             <Route path="/audit-logs" element={<AuditLogsPage />} />
           </Route>
         </Route>

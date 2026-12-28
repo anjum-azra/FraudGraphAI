@@ -48,13 +48,7 @@ export function ErrorState({
   );
 }
 
-export function EmptyState({
-  title,
-  description,
-}: {
-  title: string;
-  description: string;
-}) {
+export function EmptyState({ title, description }: { title: string; description: string }) {
   return (
     <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-800 bg-navy-900/40 p-10 text-center">
       <Inbox className="h-8 w-8 text-slate-500" />
@@ -72,9 +66,7 @@ export function DisconnectedBanner({ onRetry }: { onRetry?: () => void }) {
     >
       <div className="flex items-center gap-2.5">
         <WifiOff className="h-4 w-4 shrink-0 text-amber-400" />
-        <span>
-          Backend connection lost. Verify the FastAPI server is running and reachable.
-        </span>
+        <span>Backend connection lost. Verify the FastAPI server is running and reachable.</span>
       </div>
       {onRetry && (
         <button

@@ -9,10 +9,12 @@
 ## 1. Chronological Splitting & Anti-Leakage Architecture
 
 ### 1.1 PaySim Chronological Split
-PaySim spans `step = 1..743`. Transactions are deterministically ordered by `(step, tx_seq)` where `tx_seq` is the original CSV row index within that `step`.
-- **Train Split:** First 60% of `step` range (e.g., `step <= 446` on full dataset, or proportional cutoff on chronological window samples).
-- **Validation Split:** Next 20% (`447 <= step <= 595`) — used exclusively for HPO, probability calibration, Isolation Forest percentile fitting, risk weight tuning, and cost-threshold selection.
-- **Hold-Out Test Split:** Final 20% (`step >= 596`) — touched **only once** per benchmark run; never used for preprocessing fitting, resampling, calibration, or threshold selection.
+PaySim spans `step = 1..743`. Transactions are split strictly by complete `step` groups (never dividing a single `step` across partitions):
+- **Configurable Initial Targets (Default `70% / 15% / 15%` in `configs/data.yaml`):**
+  - **Train Split:** Earliest complete `step` groups totaling ~70% of transactions.
+  - **Validation Split:** Subsequent complete `step` groups totaling ~15% of transactions — used exclusively for HPO, probability calibration, Isolation Forest percentile fitting, risk weight tuning, and cost-threshold selection.
+  - **Hold-Out Test Split:** Final complete `step` groups totaling ~15% of transactions — touched **only once** per benchmark run; never used for preprocessing fitting, resampling, calibration, or threshold selection.
+- Note: Alternative chronological ratios (e.g., `60% / 20% / 20%`) remain configurable in `configs/data.yaml`, provided exact boundary invariants hold and fraud counts per partition are verified.
 
 ### 1.2 Elliptic Bitcoin Chronological Split
 Elliptic spans `time_step = 1..49` (~2-week windows):

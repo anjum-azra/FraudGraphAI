@@ -39,30 +39,31 @@ def test_rbac_enforcement_across_roles(
 
     # All authenticated roles can read /auth/me and /system/info
     for tok in (admin_tok, analyst_tok, auditor_tok):
-        assert client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {tok}"}).status_code == 200
+        me_res = client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {tok}"})
+        assert me_res.status_code == 200
         info_res = client.get("/api/v1/system/info", headers={"Authorization": f"Bearer {tok}"})
         assert info_res.status_code == 200
         assert "core" in info_res.json()["available_modules"]
 
     # Analyst workspace: analyst & admin allowed; auditor denied (403)
-    assert (
-        client.get("/api/v1/workspace/summary", headers={"Authorization": f"Bearer {analyst_tok}"}).status_code
-        == 200
+    analyst_ws = client.get(
+        "/api/v1/workspace/summary", headers={"Authorization": f"Bearer {analyst_tok}"}
     )
-    assert (
-        client.get("/api/v1/workspace/summary", headers={"Authorization": f"Bearer {auditor_tok}"}).status_code
-        == 403
+    assert analyst_ws.status_code == 200
+    auditor_ws = client.get(
+        "/api/v1/workspace/summary", headers={"Authorization": f"Bearer {auditor_tok}"}
     )
+    assert auditor_ws.status_code == 403
 
     # Audit logs: auditor & admin allowed; analyst denied (403)
-    assert (
-        client.get("/api/v1/audit-logs", headers={"Authorization": f"Bearer {auditor_tok}"}).status_code
-        == 200
+    auditor_logs = client.get(
+        "/api/v1/audit-logs", headers={"Authorization": f"Bearer {auditor_tok}"}
     )
-    assert (
-        client.get("/api/v1/audit-logs", headers={"Authorization": f"Bearer {analyst_tok}"}).status_code
-        == 403
+    assert auditor_logs.status_code == 200
+    analyst_logs = client.get(
+        "/api/v1/audit-logs", headers={"Authorization": f"Bearer {analyst_tok}"}
     )
+    assert analyst_logs.status_code == 403
 
     # User list: admin only
     assert (
@@ -107,7 +108,7 @@ def test_user_creation_duplicate_prevention_and_role_update(
         headers=headers,
         json={
             "username": "new_investigator",
-            "email": "inv@fraudgraph.local",
+            "email": "inv@example.com",
             "password": "Investigator!123",
             "role": "lead_investigator",
         },
@@ -121,7 +122,7 @@ def test_user_creation_duplicate_prevention_and_role_update(
         headers=headers,
         json={
             "username": "new_investigator",
-            "email": "other@fraudgraph.local",
+            "email": "other@example.com",
             "password": "Investigator!123",
             "role": "analyst",
         },
@@ -192,7 +193,7 @@ def test_create_admin_cli_script(
     monkeypatch.setattr(sys, "stdin", io.StringIO("SecureCliAdmin!999\n"))
 
     exit_code = create_admin.main(
-        ["--username", "cli_admin", "--email", "cli_admin@fraudgraph.local", "--password-stdin"]
+        ["--username", "cli_admin", "--email", "cli_admin@example.com", "--password-stdin"]
     )
     assert exit_code == 0
 

@@ -94,3 +94,4 @@ def configure_logging(log_level: str = "INFO") -> None:
 
     # Quiet noisy access loggers in favor of our structured request middleware
     logging.getLogger("uvicorn.access").setLevel(logging.WARNING)
+

@@ -97,3 +97,4 @@ class AuditLog(Base):
     created_at: Mapped[datetime] = mapped_column(
         UTCDateTime, nullable=False, default=utc_now, index=True
     )
+

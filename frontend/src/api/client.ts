@@ -11,9 +11,10 @@ import type {
   WorkspaceSummaryResponse,
 } from "../types/api";
 
-export const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:8000"
-).replace(/\/+$/, "");
+export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8000").replace(
+  /\/+$/,
+  "",
+);
 const API_V1_PREFIX = "/api/v1";
 
 export class ApiClientError extends Error {
@@ -267,10 +268,9 @@ class ApiClient {
     if (params.action) query.set("action", params.action);
     if (params.outcome) query.set("outcome", params.outcome);
     const suffix = query.toString() ? `?${query.toString()}` : "";
-    return this.request<PaginatedResponse<AuditLogEntry>>(
-      `${API_V1_PREFIX}/audit-logs${suffix}`,
-      { signal },
-    );
+    return this.request<PaginatedResponse<AuditLogEntry>>(`${API_V1_PREFIX}/audit-logs${suffix}`, {
+      signal,
+    });
   }
 
   listUsers(

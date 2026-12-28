@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient
@@ -54,7 +55,7 @@ def test_health_and_readiness_endpoints(client: TestClient) -> None:
 
 
 def test_readiness_returns_503_when_db_unavailable(
-    client: TestClient, monkeypatch: pytest.MonkeyPatch  # type: ignore[name-defined]
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Readiness returns 503 without leaking secrets when DB check fails."""
     from app.api.v1.routers import health as health_router
@@ -69,3 +70,4 @@ def test_readiness_returns_503_when_db_unavailable(
     body = res.json()
     assert body["status"] == "unavailable"
     assert body["checks"]["database"]["status"] == "down"
+

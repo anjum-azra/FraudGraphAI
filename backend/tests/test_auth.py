@@ -99,10 +99,10 @@ def test_token_validation_missing_invalid_and_expired(
 ) -> None:
     """Protected routes reject missing, malformed, and expired access tokens."""
     assert client.get("/api/v1/auth/me").status_code == 401
-    assert (
-        client.get("/api/v1/auth/me", headers={"Authorization": "Bearer invalid.jwt.token"}).status_code
-        == 401
+    bad_auth = client.get(
+        "/api/v1/auth/me", headers={"Authorization": "Bearer invalid.jwt.token"}
     )
+    assert bad_auth.status_code == 401
 
     expired_token, _ = create_access_token(
         subject=seeded_users["analyst"]["id"],
@@ -143,9 +143,14 @@ def test_refresh_rotation_reuse_detection_and_logout(
     new_refresh = ref_res.cookies["fg_refresh_token"]
     assert new_refresh != old_refresh
 
-    # Reusing the old refresh token triggers token-family revocation
-    reuse_res = client.post("/api/v1/auth/refresh", json={"refresh_token": old_refresh})
-    assert reuse_res.status_code == 401
+    # Reusing the old refresh token from a separate client triggers family revocation
+    from fastapi.testclient import TestClient as SeparateClient
+
+    with SeparateClient(client.app) as attacker_client:  # type: ignore[arg-type]
+        reuse_res = attacker_client.post(
+            "/api/v1/auth/refresh", json={"refresh_token": old_refresh}
+        )
+        assert reuse_res.status_code == 401
 
     with db_session_factory() as session:
         tokens = session.scalars(select(RefreshToken)).all()

@@ -6,13 +6,7 @@ import { ErrorState, LoadingState } from "../components/StatusStates";
 import { useAuth } from "../context/AuthContext";
 import type { UserRole } from "../types/api";
 
-const ROLES: UserRole[] = [
-  "analyst",
-  "lead_investigator",
-  "ml_engineer",
-  "auditor",
-  "admin",
-];
+const ROLES: UserRole[] = ["analyst", "lead_investigator", "ml_engineer", "auditor", "admin"];
 
 export function SettingsPage() {
   const { user } = useAuth();

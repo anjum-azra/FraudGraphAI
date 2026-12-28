@@ -48,3 +48,4 @@ class Base(DeclarativeBase):
     """Base class for all SQLAlchemy ORM models."""
 
     metadata = MetaData(naming_convention=NAMING_CONVENTION)
+

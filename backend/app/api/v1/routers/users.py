@@ -72,3 +72,4 @@ def update_user(
         ip_address=get_client_ip(request),
     )
     return UserResponse.model_validate(updated)
+

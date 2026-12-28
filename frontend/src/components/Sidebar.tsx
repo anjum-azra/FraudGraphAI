@@ -52,13 +52,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Settings", to: "/settings", icon: Settings, implemented: true },
 ];
 
-export function Sidebar({
-  open,
-  onClose,
-}: {
-  open: boolean;
-  onClose: () => void;
-}) {
+export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { user } = useAuth();
 
   return (
@@ -81,9 +75,7 @@ export function Sidebar({
               <GitBranch className="h-4 w-4" />
             </div>
             <div>
-              <p className="text-sm font-semibold tracking-tight text-slate-100">
-                FraudGraph AI
-              </p>
+              <p className="text-sm font-semibold tracking-tight text-slate-100">FraudGraph AI</p>
               <p className="text-[11px] text-slate-400">Risk Intelligence</p>
             </div>
           </div>

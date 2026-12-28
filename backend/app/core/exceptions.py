@@ -160,3 +160,4 @@ def register_exception_handlers(app: FastAPI) -> None:
             code="INTERNAL_ERROR",
             message="An unexpected internal error occurred.",
         )
+

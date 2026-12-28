@@ -17,8 +17,7 @@ export function OverviewPage() {
     queryFn: ({ signal }) => apiClient.getReadiness(signal),
   });
 
-  const canAccessWorkspace =
-    user && ["analyst", "lead_investigator", "admin"].includes(user.role);
+  const canAccessWorkspace = user && ["analyst", "lead_investigator", "admin"].includes(user.role);
 
   const workspaceQuery = useQuery({
     queryKey: ["workspace-summary", user?.id],
@@ -62,8 +61,8 @@ export function OverviewPage() {
               {info.app_name} Platform Status
             </h2>
             <p className="mt-1 text-sm text-slate-400">
-              Live backend telemetry. No synthetic or fabricated fraud metrics are displayed prior to
-              dataset ingestion and model execution in Modules 2–5.
+              Live backend telemetry. No synthetic or fabricated fraud metrics are displayed prior
+              to dataset ingestion and model execution in Modules 2–5.
             </p>
           </div>
           <span className="rounded-full border border-blue-500/30 bg-blue-950/40 px-3 py-1 font-mono text-xs text-blue-300">
@@ -89,9 +88,7 @@ export function OverviewPage() {
             <Database className="h-4 w-4 text-blue-400" />
             Database Connectivity
           </div>
-          <p className="mt-2 text-lg font-semibold uppercase text-slate-100">
-            {info.db_dialect}
-          </p>
+          <p className="mt-2 text-lg font-semibold uppercase text-slate-100">{info.db_dialect}</p>
           <p className="mt-1 text-xs text-slate-400">
             Readiness:{" "}
             <span className={dbCheck?.status === "up" ? "text-emerald-400" : "text-amber-400"}>

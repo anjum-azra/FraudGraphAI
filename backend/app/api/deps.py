@@ -147,3 +147,4 @@ def require_roles(*allowed_roles: UserRole) -> Callable[..., User]:
         return current_user
 
     return _role_guard
+

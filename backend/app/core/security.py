@@ -97,3 +97,4 @@ def decode_access_token(token: str, settings: Settings) -> dict[str, Any]:
     if payload.get("type") != "access":
         raise jwt.InvalidTokenError("Invalid token type.")
     return dict(payload)
+

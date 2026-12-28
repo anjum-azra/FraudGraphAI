@@ -50,7 +50,7 @@ pip install -e ".[dev]"
 alembic -c backend/alembic.ini upgrade head
 
 # Create the initial administrator securely (prompts for password)
-python scripts/create_admin.py --username admin --email admin@fraudgraph.local
+python scripts/create_admin.py --username admin --email admin@example.com
 ```
 
 Start the FastAPI backend:
@@ -87,7 +87,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 alembic -c backend/alembic.ini upgrade head
-python scripts/create_admin.py --username admin --email admin@fraudgraph.local
+python scripts/create_admin.py --username admin --email admin@example.com
 PYTHONPATH=backend uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
@@ -137,7 +137,7 @@ Services started:
 Create the initial administrator inside the running backend container:
 
 ```powershell
-docker compose exec backend python scripts/create_admin.py --username admin --email admin@fraudgraph.local
+docker compose exec backend python scripts/create_admin.py --username admin --email admin@example.com
 ```
 
 ---
@@ -155,3 +155,4 @@ docker compose exec backend python scripts/create_admin.py --username admin --em
 - Fraud detection models, PaySim/Elliptic ingestion, graph analytics, transaction replay, SHAP explanations, and MLOps pipelines are **not yet implemented** (reserved for Modules 2–8).
 - Only Overview, Audit Logs, and Settings/User Management pages are active in the dashboard; future pages are visibly disabled.
 - PostgreSQL and Docker Compose configurations are authored and documented, but live container execution requires Docker/PostgreSQL installed on the host.
+

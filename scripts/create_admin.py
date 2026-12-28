@@ -16,7 +16,7 @@ if str(_BACKEND_DIR) not in sys.path:
 from app.core.config import get_settings  # noqa: E402
 from app.core.exceptions import DuplicateResourceError  # noqa: E402
 from app.db.models import UserRole  # noqa: E402
-from app.db.session import create_db_engine, create_session_factory, session_scope  # noqa: E402
+from app.db.session import create_db_engine, create_session_factory, transaction_scope  # noqa: E402
 from app.services.user_service import UserService  # noqa: E402
 
 
@@ -55,7 +55,7 @@ def main(argv: list[str] | None = None) -> int:
     engine = create_db_engine(settings)
     factory = create_session_factory(engine)
     try:
-        with session_scope(factory) as session:
+        with transaction_scope(factory) as session:
             user = UserService(session).create_user(
                 username=args.username,
                 email=args.email,

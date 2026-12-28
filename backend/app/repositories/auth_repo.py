@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from datetime import datetime
+from typing import Any, cast
 
-from sqlalchemy import select, update
+from sqlalchemy import CursorResult, select, update
 from sqlalchemy.orm import Session
 
 from app.db.base import utc_now
@@ -67,6 +68,7 @@ class RefreshTokenRepository:
             )
             .values(revoked_at=now)
         )
-        result = self.session.execute(stmt)
+        result = cast(CursorResult[Any], self.session.execute(stmt))
         self.session.flush()
         return int(result.rowcount or 0)
+
