@@ -1,0 +1,41 @@
+{
+  "is_synthetic": true,
+  "disclaimer": "Synthetic pattern test suite kept strictly separate from PaySim dataset metrics; verifies structural detector logic only.",
+  "expected_patterns": 7,
+  "correctly_detected": 7,
+  "missed_patterns": [],
+  "incorrect_normal_detections": 0,
+  "total_patterns_emitted": 23,
+  "rings_discovered": 7,
+  "execution_time_ms": 171.631,
+  "scenario_checks": [
+    {
+      "pattern": "fan_in",
+      "detected": true
+    },
+    {
+      "pattern": "fan_out",
+      "detected": true
+    },
+    {
+      "pattern": "circular_transfer",
+      "detected": true
+    },
+    {
+      "pattern": "rapid_multihop",
+      "detected": true
+    },
+    {
+      "pattern": "reciprocal",
+      "detected": true
+    },
+    {
+      "pattern": "dense_community",
+      "detected": true
+    },
+    {
+      "pattern": "pass_through",
+      "detected": true
+    }
+  ]
+}

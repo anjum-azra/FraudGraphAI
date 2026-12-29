@@ -61,7 +61,9 @@ data/samples/*.csv
 
 # ML & Artifacts
 artifacts/models/
+artifacts/models_graph/
 artifacts/anomaly/
+artifacts/graph/
 artifacts/preprocessing/
 artifacts/shap/
 artifacts/reports/

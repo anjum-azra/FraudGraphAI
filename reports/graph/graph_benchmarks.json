@@ -1,0 +1,42 @@
+{
+  "profile": "lightweight",
+  "graph_feature_build_seconds": 310.33,
+  "pattern_detection_seconds": 60.052,
+  "ml_experiments_seconds": 324.44,
+  "total_pipeline_duration_seconds": 797.957,
+  "peak_traced_memory_mb": 2283.28,
+  "sample_investigation_account": "C100708535",
+  "sample_investigation_latency_ms": 802.19,
+  "graph_index_size_mb": 38.69,
+  "split_stats": {
+    "train": {
+      "snapshots_computed": 4,
+      "final_nodes": 269749,
+      "final_agg_edges": 182111,
+      "final_multi_edges": 182111
+    },
+    "validation": {
+      "snapshots_computed": 1,
+      "final_nodes": 322454,
+      "final_agg_edges": 219626,
+      "final_multi_edges": 219626
+    },
+    "test": {
+      "snapshots_computed": 1,
+      "final_nodes": 381249,
+      "final_agg_edges": 261111,
+      "final_multi_edges": 261111
+    }
+  },
+  "measured_at_utc": "2026-12-29T17:06:40.325570+00:00",
+  "figures": [
+    "reports\\graph\\figures\\01_graph_degree_distribution.png",
+    "reports\\graph\\figures\\02_component_size_distribution.png",
+    "reports\\graph\\figures\\03_suspicious_pattern_counts.png",
+    "reports\\graph\\figures\\04_fraud_ring_candidates_summary.png",
+    "reports\\graph\\figures\\05_graph_ablation_pr_roc_auc.png",
+    "reports\\graph\\figures\\06_graph_ablation_precision_recall_f1.png",
+    "reports\\graph\\figures\\07_synthetic_pattern_validation.png",
+    "reports\\graph\\figures\\08_graph_benchmarks_and_latency.png"
+  ]
+}

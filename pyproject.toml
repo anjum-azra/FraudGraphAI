@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["backend", "."]
-include = ["app*", "ml*"]
+include = ["app*", "ml*", "graph*"]
 
 [project]
 name = "fraudgraph-ai"
@@ -52,14 +52,14 @@ dev = [
 [tool.ruff]
 target-version = "py311"
 line-length = 100
-src = ["backend/app", "backend/tests", "ml", "scripts", "tests"]
+src = ["backend/app", "backend/tests", "ml", "graph", "scripts", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
 ignore = ["B008"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["app", "ml", "scripts"]
+known-first-party = ["app", "ml", "graph", "scripts"]
 
 [tool.mypy]
 strict = false

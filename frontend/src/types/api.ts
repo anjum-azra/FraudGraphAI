@@ -790,3 +790,175 @@ export interface AnomalyEvaluationResponse {
   figures: string[];
   measured_at_utc: string;
 }
+
+export interface GraphStatusResponse {
+  profile: string | null;
+  ready: boolean;
+  dataset_version: string | null;
+  feature_version: string | null;
+  graph_nodes: number | null;
+  graph_agg_edges: number | null;
+  graph_multi_edges: number | null;
+  updated_at_utc: string | null;
+  available_artifacts: Record<string, boolean>;
+}
+
+export interface GraphSummaryResponse {
+  updated_at_utc: string;
+  profile: string;
+  dataset_version: string;
+  feature_version: string;
+  graph_nodes: number;
+  graph_agg_edges: number;
+  graph_multi_edges: number;
+  new_graph_features_count: number;
+  total_feature_set_e_count: number;
+  pattern_candidates_count: number;
+  pattern_counts_by_type: Record<string, number>;
+  fraud_ring_candidates_count: number;
+  default_sample_account: string;
+  index_size_mb: number;
+  limitations: string[];
+}
+
+export interface GraphNodeItem {
+  id: string;
+  is_target: boolean;
+  hop_distance: number;
+  in_degree: number;
+  out_degree: number;
+  in_volume: number;
+  out_volume: number;
+  wcc_size: number;
+  scc_size: number;
+  community_id: number;
+  pagerank: number;
+  is_flagged_pattern: boolean;
+  pattern_types: string[];
+}
+
+export interface GraphEdgeItem {
+  tx_id: string;
+  source: string;
+  target: string;
+  amount: number;
+  tx_type: string;
+  step: number;
+  is_reciprocal: boolean;
+}
+
+export interface GraphChronologicalPath {
+  accounts: string[];
+  tx_ids: string[];
+  steps: number[];
+  amounts: number[];
+  hop_count: number;
+}
+
+export interface GraphPatternCandidate {
+  pattern_id: string;
+  pattern_type: string;
+  involved_accounts: string[];
+  supporting_tx_ids: string[];
+  time_window: { step_min: number; step_max: number };
+  pattern_strength: number;
+  evidence_summary: string;
+  rule_version: string;
+}
+
+export interface GraphFraudRingCandidate {
+  candidate_id: string;
+  account_count: number;
+  supporting_tx_count: number;
+  total_volume: number;
+  density: number;
+  structural_patterns: string[];
+  step_min: number;
+  step_max: number;
+  supporting_tx_ids: string[];
+  accounts: string[];
+  notice: string;
+}
+
+export interface GraphInvestigationResponse {
+  account_id: string;
+  found: boolean;
+  hops: number;
+  direction: string;
+  graph_snapshot_version: string;
+  graph_risk_signal: number;
+  graph_risk_disclaimer: string;
+  connectivity_disclaimer: string;
+  indicators: string[];
+  relationship_summary: {
+    in_degree: number;
+    out_degree: number;
+    in_volume: number;
+    out_volume: number;
+    reciprocal_counterparties: number;
+    community_size: number;
+    scc_size: number;
+    wcc_size: number;
+    pagerank: number;
+  };
+  nodes: GraphNodeItem[];
+  edges: GraphEdgeItem[];
+  chronological_paths: GraphChronologicalPath[];
+  matched_patterns: GraphPatternCandidate[];
+  supporting_tx_ids: string[];
+  query_duration_ms: number;
+}
+
+export interface GraphTransactionEvidenceResponse {
+  tx_id: string;
+  step: number;
+  tx_type: string;
+  amount: number;
+  nameOrig: string;
+  nameDest: string;
+  graph_snapshot_version: string;
+  graph_risk_signal: number;
+  indicators: string[];
+  graph_feature_vector: Record<string, number>;
+  matched_patterns: GraphPatternCandidate[];
+}
+
+export interface GraphModelComparisonResponse {
+  base_model: string;
+  validation_pr_auc_delta_c_to_d: number;
+  test_pr_auc_delta_c_to_d: number;
+  extra_test_tp_detected: number;
+  verdict: string;
+  experiments: Array<{
+    experiment: string;
+    model_id: string;
+    model_key: string;
+    feature_count: number;
+    training_duration_seconds: number;
+    avg_inference_ms_per_tx: number;
+    selected_threshold: number;
+    validation_metrics: ClassificationMetrics;
+    test_metrics: ClassificationMetrics;
+  }>;
+}
+
+export interface GraphBenchmarksResponse {
+  profile: string;
+  graph_feature_build_seconds: number;
+  pattern_detection_seconds: number;
+  ml_experiments_seconds: number;
+  total_pipeline_duration_seconds: number;
+  peak_traced_memory_mb: number;
+  sample_investigation_account: string;
+  sample_investigation_latency_ms: number;
+  graph_index_size_mb: number;
+  synthetic_pattern_tests?: {
+    is_synthetic: boolean;
+    expected_patterns: number;
+    correctly_detected: number;
+    missed_patterns: string[];
+    incorrect_normal_detections: number;
+    execution_time_ms: number;
+  };
+  measured_at_utc: string;
+}

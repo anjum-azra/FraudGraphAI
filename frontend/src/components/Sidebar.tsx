@@ -37,7 +37,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Transactions", icon: Activity, implemented: false },
   { label: "Fraud Alerts", icon: ShieldAlert, implemented: false },
   { label: "Account Intelligence", icon: UserCheck, implemented: false },
-  { label: "Network Graph", icon: GitBranch, implemented: false },
+  { label: "Network Graph", to: "/graph", icon: GitBranch, implemented: true },
   { label: "Investigations", icon: FileSearch, implemented: false },
   { label: "Case Management", icon: Briefcase, implemented: false },
   { label: "Model Intelligence", to: "/models", icon: BarChart3, implemented: true },

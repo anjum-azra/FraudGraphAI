@@ -31,8 +31,8 @@ _MODULE_CATALOG: list[tuple[str, str, bool]] = [
     ("models", "Supervised ML Training & Evaluation (M4)", True),
     ("anomaly", "Unsupervised Anomaly Detection (M5)", True),
     ("ingestion", "Transaction Replay Simulator (Future)", False),
-    ("graph", "Graph Intelligence Engine (M4)", False),
-    ("ml_scoring", "ML Models & Combined Risk Scoring (M5)", False),
+    ("graph", "Graph Intelligence & Fraud Ring Detection (M6)", True),
+    ("ml_scoring", "ML Models & Combined Risk Scoring (M7)", False),
     ("explainability", "SHAP Explainability & Reports (M6)", False),
     ("mlops", "MLOps Control Plane & Drift Monitor (M8)", False),
 ]

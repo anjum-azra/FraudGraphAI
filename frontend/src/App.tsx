@@ -7,6 +7,7 @@ import { AuditLogsPage } from "./pages/AuditLogsPage";
 import { AnomalyIntelligencePage } from "./pages/AnomalyIntelligencePage";
 import { DatasetIntelligencePage } from "./pages/DatasetIntelligencePage";
 import { FeatureIntelligencePage } from "./pages/FeatureIntelligencePage";
+import { GraphIntelligencePage } from "./pages/GraphIntelligencePage";
 import { LoginPage } from "./pages/LoginPage";
 import { ModelIntelligencePage } from "./pages/ModelIntelligencePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -38,6 +39,7 @@ export function AppRoutes() {
           <Route path="/features" element={<FeatureIntelligencePage />} />
           <Route path="/models" element={<ModelIntelligencePage />} />
           <Route path="/anomaly" element={<AnomalyIntelligencePage />} />
+          <Route path="/graph" element={<GraphIntelligencePage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route
             element={<ProtectedRoute allowedRoles={["auditor", "lead_investigator", "admin"]} />}

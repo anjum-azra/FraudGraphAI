@@ -1,0 +1,50 @@
+# FraudGraph AI — Module 6 Temporal Graph Intelligence & Fraud Ring Configuration
+
+random_seed: 42
+profile: "lightweight"
+
+paths:
+  split_manifest: "data/metadata/split_manifest.json"
+  raw_train: "data/processed/train.parquet"
+  raw_val: "data/processed/val.parquet"
+  raw_test: "data/processed/test.parquet"
+  feature_manifest: "data/processed/features/v1/feature_manifest.json"
+  feature_registry: "data/processed/features/v1/feature_registry.json"
+  preprocessing_pipeline: "artifacts/preprocessing/preprocessing_pipeline.joblib"
+  graph_dir: "artifacts/graph"
+  graph_features_dir: "data/processed/features/v1_graph"
+  graph_models_dir: "artifacts/models_graph"
+  reports_dir: "reports/graph"
+  figures_dir: "reports/graph/figures"
+
+temporal:
+  windows_hours: [24, 72, 168]
+  snapshot_interval_steps: 3
+  hub_neighbor_cap: 40
+
+patterns:
+  rule_version: "graph-rules-v1"
+  fan_in_min_senders: 4
+  fan_out_min_receivers: 4
+  max_cycle_length: 4
+  max_cycles_scanned: 50
+  rapid_multihop_max_step_gap: 2
+  min_reciprocal_tx: 2
+  dense_community_min_nodes: 3
+  dense_community_min_density: 0.25
+  passthrough_min_tx: 4
+  passthrough_min_ratio: 0.7
+
+investigation:
+  default_hops: 2
+  max_hops: 3
+  max_nodes: 80
+  max_edges: 200
+
+ml_comparison:
+  model_key: "xgboost"
+  n_jobs: 2
+  cv_splits: 3
+  hpo_n_iter: 3
+  cost_fp: 1.0
+  cost_fn: 25.0

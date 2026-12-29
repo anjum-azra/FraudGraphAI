@@ -7,6 +7,14 @@ import type {
   AnomalyThresholdAnalysisResponse,
   ApiErrorEnvelope,
   AuditLogEntry,
+  GraphBenchmarksResponse,
+  GraphFraudRingCandidate,
+  GraphInvestigationResponse,
+  GraphModelComparisonResponse,
+  GraphPatternCandidate,
+  GraphStatusResponse,
+  GraphSummaryResponse,
+  GraphTransactionEvidenceResponse,
   SupervisedVsUnsupervisedResponse,
   DatasetQualityResponse,
   DatasetSplitsResponse,
@@ -453,6 +461,91 @@ class ApiClient {
     return this.request<AnomalyEvaluationResponse>(`${API_V1_PREFIX}/anomaly/evaluation`, {
       signal,
     });
+  }
+
+  getGraphStatus(signal?: AbortSignal): Promise<GraphStatusResponse> {
+    return this.request<GraphStatusResponse>(`${API_V1_PREFIX}/graph/status`, { signal });
+  }
+
+  getGraphSummary(signal?: AbortSignal): Promise<GraphSummaryResponse> {
+    return this.request<GraphSummaryResponse>(`${API_V1_PREFIX}/graph/summary`, { signal });
+  }
+
+  investigateAccount(
+    accountId: string,
+    params: {
+      hops?: number;
+      direction?: string;
+      tx_type?: string;
+      min_amount?: number;
+      step_min?: number;
+      step_max?: number;
+    } = {},
+    signal?: AbortSignal,
+  ): Promise<GraphInvestigationResponse> {
+    const query = new URLSearchParams();
+    if (params.hops !== undefined) query.set("hops", String(params.hops));
+    if (params.direction) query.set("direction", params.direction);
+    if (params.tx_type) query.set("tx_type", params.tx_type);
+    if (params.min_amount !== undefined && params.min_amount > 0) {
+      query.set("min_amount", String(params.min_amount));
+    }
+    if (params.step_min !== undefined) query.set("step_min", String(params.step_min));
+    if (params.step_max !== undefined) query.set("step_max", String(params.step_max));
+    const suffix = query.toString() ? `?${query.toString()}` : "";
+    return this.request<GraphInvestigationResponse>(
+      `${API_V1_PREFIX}/graph/investigate/${encodeURIComponent(accountId)}${suffix}`,
+      { signal },
+    );
+  }
+
+  getGraphPatterns(
+    params: { limit?: number; offset?: number; pattern_type?: string } = {},
+    signal?: AbortSignal,
+  ): Promise<PaginatedResponse<GraphPatternCandidate>> {
+    const query = new URLSearchParams();
+    if (params.limit !== undefined) query.set("limit", String(params.limit));
+    if (params.offset !== undefined) query.set("offset", String(params.offset));
+    if (params.pattern_type) query.set("pattern_type", params.pattern_type);
+    const suffix = query.toString() ? `?${query.toString()}` : "";
+    return this.request<PaginatedResponse<GraphPatternCandidate>>(
+      `${API_V1_PREFIX}/graph/patterns${suffix}`,
+      { signal },
+    );
+  }
+
+  getGraphRings(
+    params: { limit?: number; offset?: number } = {},
+    signal?: AbortSignal,
+  ): Promise<PaginatedResponse<GraphFraudRingCandidate>> {
+    const query = new URLSearchParams();
+    if (params.limit !== undefined) query.set("limit", String(params.limit));
+    if (params.offset !== undefined) query.set("offset", String(params.offset));
+    const suffix = query.toString() ? `?${query.toString()}` : "";
+    return this.request<PaginatedResponse<GraphFraudRingCandidate>>(
+      `${API_V1_PREFIX}/graph/rings${suffix}`,
+      { signal },
+    );
+  }
+
+  getGraphTransactionEvidence(
+    txId: string,
+    signal?: AbortSignal,
+  ): Promise<GraphTransactionEvidenceResponse> {
+    return this.request<GraphTransactionEvidenceResponse>(
+      `${API_V1_PREFIX}/graph/evidence/${encodeURIComponent(txId)}`,
+      { signal },
+    );
+  }
+
+  getGraphModelComparison(signal?: AbortSignal): Promise<GraphModelComparisonResponse> {
+    return this.request<GraphModelComparisonResponse>(`${API_V1_PREFIX}/graph/model-comparison`, {
+      signal,
+    });
+  }
+
+  getGraphBenchmarks(signal?: AbortSignal): Promise<GraphBenchmarksResponse> {
+    return this.request<GraphBenchmarksResponse>(`${API_V1_PREFIX}/graph/benchmarks`, { signal });
   }
 }
 

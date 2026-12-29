@@ -15,6 +15,7 @@ from app.api.v1.routers import (
     auth,
     datasets,
     features,
+    graph,
     health,
     models,
     system,
@@ -105,6 +106,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(features.router, prefix=prefix)
     app.include_router(models.router, prefix=prefix)
     app.include_router(anomaly.router, prefix=prefix)
+    app.include_router(graph.router, prefix=prefix)
     app.include_router(system.router, prefix=prefix)
     app.include_router(users.router, prefix=prefix)
     app.include_router(audit.router, prefix=prefix)

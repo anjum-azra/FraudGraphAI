@@ -11,6 +11,7 @@ const ROUTE_TITLES: Record<string, string> = {
   "/features": "Feature Intelligence & Registry",
   "/models": "Model Intelligence & Evaluation",
   "/anomaly": "Unsupervised Anomaly Intelligence",
+  "/graph": "Temporal Graph Intelligence & Fraud Rings",
   "/audit-logs": "Security & Governance Audit Logs",
   "/settings": "User Settings & Access Management",
 };

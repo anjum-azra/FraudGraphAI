@@ -104,6 +104,20 @@
 | `GET` | `/anomaly/supervised-comparison` | Auth | Supervised (M4) vs unsupervised (M5) overlap and incremental alert breakdown. |
 | `GET` | `/anomaly/evaluation` | Auth | Type/step anomaly rates, synthetic novel behavior scenarios, and benchmarks. |
 
+### 3.2d Temporal Graph Intelligence & Fraud Rings (Module 6 — Implemented)
+| Method | Path | Role | Description |
+|---|---|---|---|
+| `GET` | `/graph/status` | Auth | Graph intelligence readiness, node/edge counts, and artifact availability. |
+| `GET` | `/graph/summary` | Auth | MultiDiGraph counts, Feature Set E dimensionality, pattern/ring counts, and limitations. |
+| `GET` | `/graph/investigate/{account_id}` | Auth | Bounded `1..3`-hop neighborhood, chronological multi-hop paths, and graph signal. |
+| `GET` | `/graph/relationships/{account_id}` | Auth | Degree, flow volumes, centrality, and top direct counterparties for an account. |
+| `GET` | `/graph/patterns` | Auth | Paginated structural pattern candidates (`fan_in`, `fan_out`, `circular_transfer`, etc.). |
+| `GET` | `/graph/rings` | Auth | Paginated structural fraud ring candidates from SCCs and Louvain communities. |
+| `GET` | `/graph/evidence/{tx_id}` | Auth | Causal graph feature vector and pattern references for a single transaction ID. |
+| `GET` | `/graph/feature-registry` | Auth | Registry of Module 6 causal graph features (`v1_graph`). |
+| `GET` | `/graph/model-comparison` | Auth | Controlled Experiment A–D XGBoost comparison isolating Feature Set E impact. |
+| `GET` | `/graph/benchmarks` | Auth | Graph build, pattern scan, ML comparison, synthetic suite, and query latency. |
+
 ### 3.3 Transaction Ingestion & Replay Simulator
 | Method | Path | Role | Description |
 |---|---|---|---|

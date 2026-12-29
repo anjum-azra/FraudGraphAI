@@ -2,7 +2,7 @@
 
 **Explainable Graph-Based Financial Fraud Detection and Risk Intelligence Platform**
 
-> **Current Implementation Status:** Modules 1–5 implemented and verified on real PaySim (`lightweight` profile: `261,111` rows, `113` causal features, `9` supervised candidate runs + `4` anomaly detectors, `selected_model_v1` & `selected_anomaly_v1` frozen & verified). Modules 6–10 remain scheduled per [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
+> **Current Implementation Status:** Modules 1–6 implemented and verified on real PaySim (`lightweight` profile: `261,111` rows, `143` causal features in Set E, `381,249` graph nodes, `25` pattern candidates, `20` ring candidates, `7/7` synthetic suite checks, `selected_model_v1` & `selected_anomaly_v1` frozen). Modules 7–10 remain scheduled per [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
 
 > **Governance Disclaimer:** FraudGraph AI processes only public/synthetic datasets and produces **risk indicators for investigative triage—never proof of criminal activity**. Consequential decisions require human investigator review.
 
@@ -167,6 +167,16 @@ Individual step scripts are also available:
 .\.venv\Scripts\python.exe scripts/score_anomaly.py --raw-sample
 ```
 
+### Module 6 — Temporal Graph Intelligence & Fraud Rings (PowerShell)
+
+```powershell
+# Build temporal MultiDiGraph, Feature Set E (143 cols), pattern/ring scan, synthetic suite & Exp A..D
+.\.venv\Scripts\python.exe scripts/build_graph_intelligence.py
+
+# Investigate a bounded 1..3-hop account neighborhood from cached graph index
+.\.venv\Scripts\python.exe scripts/investigate_account.py --hops 2
+```
+
 ---
 
 ## Automated Testing & Quality Checks
@@ -174,8 +184,8 @@ Individual step scripts are also available:
 ### Backend & Data Pipeline (PowerShell)
 
 ```powershell
-.\.venv\Scripts\python.exe -m ruff check backend/app backend/tests ml scripts tests
-.\.venv\Scripts\python.exe -m mypy backend/app ml
+.\.venv\Scripts\python.exe -m ruff check backend/app backend/tests ml graph scripts tests
+.\.venv\Scripts\python.exe -m mypy backend/app ml graph
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
