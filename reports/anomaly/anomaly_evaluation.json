@@ -1,0 +1,424 @@
+{
+  "profile": "lightweight",
+  "total_pipeline_duration_seconds": 349.353,
+  "peak_traced_memory_mb": 1667.08,
+  "split_sizes": {
+    "train": 182111,
+    "validation": 37515,
+    "test": 41485
+  },
+  "selected_detector": {
+    "detector_version": "v1",
+    "source_detector_id": "isolation_forest_v1",
+    "detector_key": "isolation_forest",
+    "display_name": "Isolation Forest (Unsupervised)",
+    "requires_scaling": false,
+    "hyperparameters": {
+      "n_estimators": 100,
+      "max_samples": 2048,
+      "contamination": "auto"
+    },
+    "random_seed": 42,
+    "feature_version": "v1",
+    "dataset_version": "paysim-lightweight",
+    "feature_names_ordered": [
+      "transaction_amount",
+      "origin_balance_before",
+      "destination_balance_before",
+      "origin_is_merchant",
+      "destination_is_merchant",
+      "origin_zero_balance_flag",
+      "destination_zero_balance_flag",
+      "log_transaction_amount",
+      "amount_to_origin_balance_ratio",
+      "amount_to_destination_balance_ratio",
+      "origin_balance_after_hypothetical_transfer",
+      "amount_exceeds_available_balance",
+      "simulated_step",
+      "elapsed_simulation_hours",
+      "simulated_hour_of_day",
+      "simulated_day_index",
+      "hour_sin",
+      "hour_cos",
+      "origin_previous_transaction_count",
+      "origin_previous_outgoing_count",
+      "origin_previous_incoming_count",
+      "origin_historical_total_sent",
+      "origin_historical_total_received",
+      "origin_historical_mean_amount",
+      "origin_historical_max_amount",
+      "origin_historical_amount_std",
+      "origin_unique_counterparty_count",
+      "origin_time_since_last_transaction",
+      "origin_previous_same_type_count",
+      "origin_cold_start_flag",
+      "origin_amount_relative_to_historical_mean",
+      "origin_amount_relative_to_historical_max",
+      "destination_previous_transaction_count",
+      "destination_previous_incoming_count",
+      "destination_previous_outgoing_count",
+      "destination_historical_total_received",
+      "destination_historical_total_sent",
+      "destination_historical_mean_amount",
+      "destination_historical_max_amount",
+      "destination_historical_amount_std",
+      "destination_unique_counterparty_count",
+      "destination_time_since_last_transaction",
+      "destination_cold_start_flag",
+      "origin_tx_count_last_1h",
+      "origin_amount_sent_last_1h",
+      "origin_amount_received_last_1h",
+      "origin_mean_amount_last_1h",
+      "origin_unique_recipients_last_1h",
+      "destination_tx_count_last_1h",
+      "destination_amount_received_last_1h",
+      "destination_amount_sent_last_1h",
+      "destination_mean_amount_last_1h",
+      "destination_unique_senders_last_1h",
+      "origin_tx_count_last_6h",
+      "origin_amount_sent_last_6h",
+      "origin_amount_received_last_6h",
+      "origin_mean_amount_last_6h",
+      "origin_unique_recipients_last_6h",
+      "destination_tx_count_last_6h",
+      "destination_amount_received_last_6h",
+      "destination_amount_sent_last_6h",
+      "destination_mean_amount_last_6h",
+      "destination_unique_senders_last_6h",
+      "origin_tx_count_last_24h",
+      "origin_amount_sent_last_24h",
+      "origin_amount_received_last_24h",
+      "origin_mean_amount_last_24h",
+      "origin_unique_recipients_last_24h",
+      "destination_tx_count_last_24h",
+      "destination_amount_received_last_24h",
+      "destination_amount_sent_last_24h",
+      "destination_mean_amount_last_24h",
+      "destination_unique_senders_last_24h",
+      "origin_tx_count_last_72h",
+      "origin_amount_sent_last_72h",
+      "origin_amount_received_last_72h",
+      "origin_mean_amount_last_72h",
+      "origin_unique_recipients_last_72h",
+      "destination_tx_count_last_72h",
+      "destination_amount_received_last_72h",
+      "destination_amount_sent_last_72h",
+      "destination_mean_amount_last_72h",
+      "destination_unique_senders_last_72h",
+      "origin_short_to_long_activity_ratio",
+      "origin_short_to_long_amount_ratio",
+      "destination_short_to_long_activity_ratio",
+      "destination_24h_to_72h_activity_ratio",
+      "destination_24h_to_72h_amount_ratio",
+      "origin_time_since_prev_tx",
+      "origin_amount_to_historical_mean_ratio",
+      "origin_transaction_amount_zscore",
+      "origin_amount_above_historical_max",
+      "origin_unusual_transaction_type_flag",
+      "origin_insufficient_history_flag",
+      "first_time_counterparty_indicator",
+      "destination_amount_to_historical_mean_ratio",
+      "destination_transaction_amount_zscore",
+      "destination_amount_above_historical_max",
+      "destination_insufficient_history_flag",
+      "destination_activity_deviation",
+      "previous_pair_transaction_count",
+      "previous_pair_total_amount",
+      "previous_pair_mean_amount",
+      "time_since_previous_pair_transaction",
+      "first_time_relationship_indicator",
+      "previous_reverse_direction_transaction_count",
+      "origin_counterparty_diversity",
+      "destination_sender_diversity",
+      "type_CASH_IN",
+      "type_CASH_OUT",
+      "type_DEBIT",
+      "type_PAYMENT",
+      "type_TRANSFER"
+    ],
+    "preprocessing_artifact": "artifacts/preprocessing/preprocessing_pipeline.joblib",
+    "selected_threshold": 99.5,
+    "training_duration_seconds": 9.253,
+    "validation_metrics": {
+      "threshold": 0.995,
+      "pr_auc": 0.002802,
+      "pr_auc_definition": "sklearn.metrics.average_precision_score",
+      "roc_auc": 0.83973,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "accuracy": 0.996935,
+      "balanced_accuracy": 0.498653,
+      "fpr": 0.002693,
+      "fnr": 1.0,
+      "brier_score": 0.090144,
+      "expected_cost_loss": 451.0,
+      "cost_fp": 1.0,
+      "cost_fn": 25.0,
+      "predicted_alerts": 101,
+      "missed_fraud": 14,
+      "confusion_matrix": {
+        "tp": 0,
+        "fp": 101,
+        "tn": 37400,
+        "fn": 14
+      }
+    },
+    "test_metrics": {
+      "threshold": 0.995,
+      "pr_auc": 0.00283,
+      "pr_auc_definition": "sklearn.metrics.average_precision_score",
+      "roc_auc": 0.857434,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "accuracy": 0.996505,
+      "balanced_accuracy": 0.498397,
+      "fpr": 0.003207,
+      "fnr": 1.0,
+      "brier_score": 0.08465,
+      "expected_cost_loss": 433.0,
+      "cost_fp": 1.0,
+      "cost_fn": 25.0,
+      "predicted_alerts": 133,
+      "missed_fraud": 12,
+      "confusion_matrix": {
+        "tp": 0,
+        "fp": 133,
+        "tn": 41340,
+        "fn": 12
+      }
+    },
+    "inference_benchmark": {
+      "batch_rows": 41485,
+      "batch_duration_ms": 1790.093,
+      "batch_throughput_tx_per_sec": 23174.77,
+      "single_samples": 200,
+      "latency_p50_ms": 59.8699,
+      "latency_p95_ms": 67.6523,
+      "latency_p99_ms": 89.2575
+    },
+    "detector_id": "selected_anomaly_v1",
+    "artifact_path": "artifacts\\anomaly\\selected_anomaly_v1\\detector.joblib",
+    "artifact_sha256": "4102499e05364576268ccbdbb5131b21b47a2f6088752cccabb2817ff89d0ef1",
+    "artifact_size_mb": 5.7295,
+    "normalizer": {
+      "low_quantile": 0.01,
+      "high_quantile": 0.995,
+      "min_bound": -0.13967971259719988,
+      "max_bound": 0.1134398866752425,
+      "train_p95": 57.7729,
+      "train_p99": 87.9654,
+      "train_p995": 99.9935,
+      "train_p999": 100.0
+    },
+    "dependency_versions": {
+      "scikit-learn": "1.10.0",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3"
+    },
+    "saved_at_utc": "2026-12-29T15:59:00.193470+00:00"
+  },
+  "validation_breakdown": {
+    "by_transaction_type": [
+      {
+        "type": "CASH_IN",
+        "total": 8131,
+        "flagged_anomalies": 30,
+        "anomaly_rate_pct": 0.369,
+        "flagged_fraud": 0,
+        "flagged_genuine": 30,
+        "mean_anomaly_score": 30.697
+      },
+      {
+        "type": "CASH_OUT",
+        "total": 13892,
+        "flagged_anomalies": 48,
+        "anomaly_rate_pct": 0.3455,
+        "flagged_fraud": 0,
+        "flagged_genuine": 48,
+        "mean_anomaly_score": 29.114
+      },
+      {
+        "type": "DEBIT",
+        "total": 217,
+        "flagged_anomalies": 0,
+        "anomaly_rate_pct": 0.0,
+        "flagged_fraud": 0,
+        "flagged_genuine": 0,
+        "mean_anomaly_score": 41.886
+      },
+      {
+        "type": "PAYMENT",
+        "total": 12075,
+        "flagged_anomalies": 0,
+        "anomaly_rate_pct": 0.0,
+        "flagged_fraud": 0,
+        "flagged_genuine": 0,
+        "mean_anomaly_score": 12.759
+      },
+      {
+        "type": "TRANSFER",
+        "total": 3200,
+        "flagged_anomalies": 23,
+        "anomaly_rate_pct": 0.7188,
+        "flagged_fraud": 0,
+        "flagged_genuine": 23,
+        "mean_anomaly_score": 45.877
+      }
+    ],
+    "by_step": [
+      {
+        "step": 13,
+        "total": 37515,
+        "flagged_anomalies": 101,
+        "anomaly_rate_pct": 0.2692,
+        "mean_anomaly_score": 25.697
+      }
+    ]
+  },
+  "test_breakdown": {
+    "by_transaction_type": [
+      {
+        "type": "CASH_IN",
+        "total": 9140,
+        "flagged_anomalies": 41,
+        "anomaly_rate_pct": 0.4486,
+        "flagged_fraud": 0,
+        "flagged_genuine": 41,
+        "mean_anomaly_score": 30.097
+      },
+      {
+        "type": "CASH_OUT",
+        "total": 15984,
+        "flagged_anomalies": 57,
+        "anomaly_rate_pct": 0.3566,
+        "flagged_fraud": 0,
+        "flagged_genuine": 57,
+        "mean_anomaly_score": 28.056
+      },
+      {
+        "type": "DEBIT",
+        "total": 190,
+        "flagged_anomalies": 2,
+        "anomaly_rate_pct": 1.0526,
+        "flagged_fraud": 0,
+        "flagged_genuine": 2,
+        "mean_anomaly_score": 42.791
+      },
+      {
+        "type": "PAYMENT",
+        "total": 12758,
+        "flagged_anomalies": 0,
+        "anomaly_rate_pct": 0.0,
+        "flagged_fraud": 0,
+        "flagged_genuine": 0,
+        "mean_anomaly_score": 11.117
+      },
+      {
+        "type": "TRANSFER",
+        "total": 3413,
+        "flagged_anomalies": 33,
+        "anomaly_rate_pct": 0.9669,
+        "flagged_fraud": 0,
+        "flagged_genuine": 33,
+        "mean_anomaly_score": 43.282
+      }
+    ],
+    "by_step": [
+      {
+        "step": 14,
+        "total": 41485,
+        "flagged_anomalies": 133,
+        "anomaly_rate_pct": 0.3206,
+        "mean_anomaly_score": 24.616
+      }
+    ]
+  },
+  "novel_behavior_experiments": {
+    "is_synthetic": true,
+    "disclaimer": "Synthetic behavioral perturbations kept strictly separate from PaySim metrics; demonstrates score sensitivity only, not real-world fraud generalization.",
+    "scenarios": [
+      {
+        "scenario": "normal_baseline_payment",
+        "is_synthetic": true,
+        "tx_type": "PAYMENT",
+        "amount": 260.0,
+        "raw_anomaly_score": 0.011166,
+        "normalized_anomaly_score": 59.5945,
+        "flagged_at_selected_threshold": false,
+        "behavioral_indicators": [
+          "Transaction amount exceeds account's prior maximum."
+        ]
+      },
+      {
+        "scenario": "sudden_large_amount_spike",
+        "is_synthetic": true,
+        "tx_type": "TRANSFER",
+        "amount": 950000.0,
+        "raw_anomaly_score": 0.008217,
+        "normalized_anomaly_score": 58.4296,
+        "flagged_at_selected_threshold": false,
+        "behavioral_indicators": [
+          "High nominal transaction amount observed (950,000.00).",
+          "Transaction amount is 3784.86x the account's historical mean.",
+          "Transaction amount exceeds account's prior maximum.",
+          "Transaction uses a high share of pre-transaction origin balance (ratio 1.00).",
+          "Transaction targets a previously unseen destination counterparty."
+        ]
+      },
+      {
+        "scenario": "cold_start_high_cash_out",
+        "is_synthetic": true,
+        "tx_type": "CASH_OUT",
+        "amount": 480000.0,
+        "raw_anomaly_score": -0.042764,
+        "normalized_anomaly_score": 38.2883,
+        "flagged_at_selected_threshold": false,
+        "behavioral_indicators": [
+          "High nominal transaction amount observed (480,000.00).",
+          "Transaction uses a high share of pre-transaction origin balance (ratio 1.00).",
+          "Elevated short-term velocity observed (1h count=0, 24h count=0).",
+          "Both origin and destination accounts are cold-start entities."
+        ]
+      },
+      {
+        "scenario": "high_frequency_velocity_burst",
+        "is_synthetic": true,
+        "tx_type": "TRANSFER",
+        "amount": 175000.0,
+        "raw_anomaly_score": -0.047151,
+        "normalized_anomaly_score": 36.5552,
+        "flagged_at_selected_threshold": false,
+        "behavioral_indicators": [
+          "Transaction amount is 34.99x the account's historical mean.",
+          "Transaction amount exceeds account's prior maximum.",
+          "Transaction uses a high share of pre-transaction origin balance (ratio 1.00).",
+          "Elevated short-term velocity observed (1h count=5, 24h count=5).",
+          "Transaction targets a previously unseen destination counterparty."
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Anomaly detection flags statistical unusualness, NOT confirmed fraud; benign unusual events create false positives.",
+    "Evaluating unsupervised anomaly scores against fraud labels understates genuine outlier utility and overstates missed fraud on normal-looking fraud.",
+    "PaySim is a simulated mobile-money dataset; lightweight validation (step 13) and test (step 14) span 1 simulated hour each.",
+    "Normalized anomaly scores (0-100) represent training-fitted percentile scale, NOT calibrated fraud probabilities."
+  ],
+  "figures": [
+    "reports\\anomaly\\figures\\01_anomaly_score_distribution.png",
+    "reports\\anomaly\\figures\\02_fraud_vs_genuine_scores.png",
+    "reports\\anomaly\\figures\\03_detector_performance_comparison.png",
+    "reports\\anomaly\\figures\\04_precision_recall_curves.png",
+    "reports\\anomaly\\figures\\05_roc_curves.png",
+    "reports\\anomaly\\figures\\06_confusion_matrices.png",
+    "reports\\anomaly\\figures\\07_threshold_vs_alert_volume.png",
+    "reports\\anomaly\\figures\\08_threshold_precision_recall.png",
+    "reports\\anomaly\\figures\\09_supervised_vs_unsupervised_overlap.png",
+    "reports\\anomaly\\figures\\10_anomalies_by_transaction_type.png",
+    "reports\\anomaly\\figures\\11_temporal_anomaly_patterns.png",
+    "reports\\anomaly\\figures\\12_training_and_inference_benchmarks.png"
+  ],
+  "measured_at_utc": "2026-12-29T15:59:09.634784+00:00"
+}

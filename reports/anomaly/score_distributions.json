@@ -1,0 +1,161 @@
+{
+  "detector_id": "selected_anomaly_v1",
+  "display_name": "Isolation Forest (Unsupervised)",
+  "score_disclaimer": "Normalized anomaly scores (0-100) measure training-fitted abnormality index, NOT calibrated fraud probabilities (90/100 != 90% fraud probability).",
+  "validation": {
+    "overall": {
+      "count": 37515,
+      "mean": 25.6965,
+      "median": 22.2658,
+      "p95": 55.595,
+      "p99": 80.4369,
+      "max": 100.0
+    },
+    "genuine": {
+      "count": 37501,
+      "mean": 25.6872,
+      "median": 22.2656,
+      "p95": 55.5309,
+      "p99": 80.434,
+      "max": 100.0
+    },
+    "fraud": {
+      "count": 14,
+      "mean": 50.6941,
+      "median": 53.0614,
+      "p95": 79.6446,
+      "p99": 80.9492,
+      "max": 81.2753
+    },
+    "histogram": [
+      {
+        "bin_start": 0.0,
+        "bin_end": 10.0,
+        "count": 3881
+      },
+      {
+        "bin_start": 10.0,
+        "bin_end": 20.0,
+        "count": 12346
+      },
+      {
+        "bin_start": 20.0,
+        "bin_end": 30.0,
+        "count": 9834
+      },
+      {
+        "bin_start": 30.0,
+        "bin_end": 40.0,
+        "count": 5613
+      },
+      {
+        "bin_start": 40.0,
+        "bin_end": 50.0,
+        "count": 3077
+      },
+      {
+        "bin_start": 50.0,
+        "bin_end": 60.0,
+        "count": 1386
+      },
+      {
+        "bin_start": 60.0,
+        "bin_end": 70.0,
+        "count": 678
+      },
+      {
+        "bin_start": 70.0,
+        "bin_end": 80.0,
+        "count": 319
+      },
+      {
+        "bin_start": 80.0,
+        "bin_end": 90.0,
+        "count": 206
+      },
+      {
+        "bin_start": 90.0,
+        "bin_end": 100.0,
+        "count": 175
+      }
+    ]
+  },
+  "test": {
+    "overall": {
+      "count": 41485,
+      "mean": 24.6162,
+      "median": 21.0289,
+      "p95": 54.1544,
+      "p99": 78.9451,
+      "max": 100.0
+    },
+    "genuine": {
+      "count": 41473,
+      "mean": 24.6082,
+      "median": 21.0222,
+      "p95": 54.1062,
+      "p99": 78.9451,
+      "max": 100.0
+    },
+    "fraud": {
+      "count": 12,
+      "mean": 52.2949,
+      "median": 61.9716,
+      "p95": 73.4851,
+      "p99": 74.9092,
+      "max": 75.2652
+    },
+    "histogram": [
+      {
+        "bin_start": 0.0,
+        "bin_end": 10.0,
+        "count": 5630
+      },
+      {
+        "bin_start": 10.0,
+        "bin_end": 20.0,
+        "count": 13868
+      },
+      {
+        "bin_start": 20.0,
+        "bin_end": 30.0,
+        "count": 10248
+      },
+      {
+        "bin_start": 30.0,
+        "bin_end": 40.0,
+        "count": 5847
+      },
+      {
+        "bin_start": 40.0,
+        "bin_end": 50.0,
+        "count": 3099
+      },
+      {
+        "bin_start": 50.0,
+        "bin_end": 60.0,
+        "count": 1372
+      },
+      {
+        "bin_start": 60.0,
+        "bin_end": 70.0,
+        "count": 678
+      },
+      {
+        "bin_start": 70.0,
+        "bin_end": 80.0,
+        "count": 352
+      },
+      {
+        "bin_start": 80.0,
+        "bin_end": 90.0,
+        "count": 187
+      },
+      {
+        "bin_start": 90.0,
+        "bin_end": 100.0,
+        "count": 204
+      }
+    ]
+  }
+}

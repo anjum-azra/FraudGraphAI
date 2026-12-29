@@ -9,7 +9,17 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1.routers import anomaly, audit, auth, datasets, features, health, models, system, users
+from app.api.v1.routers import (
+    anomaly,
+    audit,
+    auth,
+    datasets,
+    features,
+    health,
+    models,
+    system,
+    users,
+)
 from app.core.config import Settings, get_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging

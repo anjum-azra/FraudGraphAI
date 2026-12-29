@@ -41,6 +41,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Investigations", icon: FileSearch, implemented: false },
   { label: "Case Management", icon: Briefcase, implemented: false },
   { label: "Model Intelligence", to: "/models", icon: BarChart3, implemented: true },
+  { label: "Anomaly Intelligence", to: "/anomaly", icon: Activity, implemented: true },
   { label: "Explainability", icon: Sparkles, implemented: false },
   { label: "Model Monitoring", icon: TrendingUp, implemented: false },
   { label: "Data Drift", icon: AlertOctagon, implemented: false },

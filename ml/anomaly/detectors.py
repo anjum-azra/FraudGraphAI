@@ -128,7 +128,7 @@ class BaseAnomalyDetector:
         arr = np.asarray(X, dtype=np.float32)
         if isinstance(self.estimator, StatisticalAnomalyModel):
             return self.estimator.raw_anomaly_scores(arr)
-        # IsolationForest and LOF(novelty=True) return positive values for inliers, negative for outliers
+        # IF and LOF(novelty=True) return positive values for inliers, negative for outliers
         return -np.asarray(self.estimator.decision_function(arr), dtype=np.float64)
 
 

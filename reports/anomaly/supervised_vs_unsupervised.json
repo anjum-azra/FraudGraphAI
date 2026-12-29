@@ -1,0 +1,49 @@
+{
+  "supervised_model": {
+    "available": true,
+    "model_id": "selected_model_v1",
+    "display_name": "Random Forest (Unweighted) [isotonic]",
+    "threshold": 0.34
+  },
+  "anomaly_detector": {
+    "detector_id": "selected_anomaly_v1",
+    "display_name": "Isolation Forest (Unsupervised)",
+    "threshold": 99.5
+  },
+  "validation": {
+    "split": "validation",
+    "total_rows": 37515,
+    "total_fraud": 14,
+    "detected_by_both": 0,
+    "detected_only_supervised": 12,
+    "detected_only_anomaly": 0,
+    "missed_by_both": 2,
+    "supervised_alerts": 13,
+    "anomaly_alerts": 101,
+    "combined_union_alerts": 114,
+    "supervised_fp": 1,
+    "anomaly_fp": 101,
+    "additional_genuine_fp_from_anomaly": 101,
+    "additional_alert_volume_pct": 0.2692,
+    "justifies_additional_fp_at_25_to_1_cost": false,
+    "assessment": "Anomaly detection caught 0 additional fraud(s) missed by supervised ML while adding 101 false-positive alert(s) (+0.2692% volume)."
+  },
+  "test": {
+    "split": "test",
+    "total_rows": 41485,
+    "total_fraud": 12,
+    "detected_by_both": 0,
+    "detected_only_supervised": 12,
+    "detected_only_anomaly": 0,
+    "missed_by_both": 0,
+    "supervised_alerts": 13,
+    "anomaly_alerts": 133,
+    "combined_union_alerts": 146,
+    "supervised_fp": 1,
+    "anomaly_fp": 133,
+    "additional_genuine_fp_from_anomaly": 133,
+    "additional_alert_volume_pct": 0.3206,
+    "justifies_additional_fp_at_25_to_1_cost": false,
+    "assessment": "Anomaly detection caught 0 additional fraud(s) missed by supervised ML while adding 133 false-positive alert(s) (+0.3206% volume)."
+  }
+}

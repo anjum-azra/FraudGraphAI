@@ -462,7 +462,15 @@ def _render_anomaly_visualizations(
             "class": np.where(y_val == 1, "Fraud (Actual)", "Genuine (Actual)"),
         }
     )
-    sns.boxplot(data=df_box, x="class", y="score", ax=ax, palette=["#38bdf8", "#f43f5e"])
+    sns.boxplot(
+        data=df_box,
+        x="class",
+        y="score",
+        hue="class",
+        ax=ax,
+        palette=["#38bdf8", "#f43f5e"],
+        legend=False,
+    )
     ax.set_title(f"Fraud vs Genuine Anomaly Scores (Validation — {selected_name})")
     ax.set_ylabel("Normalized Anomaly Score (0-100)")
     ax.set_xlabel("")
@@ -1004,10 +1012,22 @@ def run_module5_anomaly_pipeline(
     )
 
     limitations = [
-        "Anomaly detection flags statistical unusualness, NOT confirmed fraud; benign unusual events create false positives.",
-        "Evaluating unsupervised anomaly scores against fraud labels understates genuine outlier utility and overstates missed fraud on normal-looking fraud.",
-        "PaySim is a simulated mobile-money dataset; lightweight validation (step 13) and test (step 14) span 1 simulated hour each.",
-        "Normalized anomaly scores (0-100) represent training-fitted percentile scale, NOT calibrated fraud probabilities.",
+        (
+            "Anomaly detection flags statistical unusualness, NOT confirmed fraud; "
+            "benign unusual events create false positives."
+        ),
+        (
+            "Evaluating unsupervised anomaly scores against fraud labels understates genuine "
+            "outlier utility and overstates missed fraud on normal-looking fraud."
+        ),
+        (
+            "PaySim is a simulated mobile-money dataset; lightweight validation (step 13) "
+            "and test (step 14) span 1 simulated hour each."
+        ),
+        (
+            "Normalized anomaly scores (0-100) represent training-fitted percentile scale, "
+            "NOT calibrated fraud probabilities."
+        ),
     ]
 
     registry_payload = {

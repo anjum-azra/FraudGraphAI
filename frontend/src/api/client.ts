@@ -1,6 +1,13 @@
 import type {
+  AnomalyComparisonResponse,
+  AnomalyDistributionsResponse,
+  AnomalyEvaluationResponse,
+  AnomalyStatusResponse,
+  AnomalySummaryResponse,
+  AnomalyThresholdAnalysisResponse,
   ApiErrorEnvelope,
   AuditLogEntry,
+  SupervisedVsUnsupervisedResponse,
   DatasetQualityResponse,
   DatasetSplitsResponse,
   DatasetStatusResponse,
@@ -406,6 +413,46 @@ class ApiClient {
 
   getModelBenchmarks(signal?: AbortSignal): Promise<ModelBenchmarksResponse> {
     return this.request<ModelBenchmarksResponse>(`${API_V1_PREFIX}/models/benchmarks`, { signal });
+  }
+
+  getAnomalyStatus(signal?: AbortSignal): Promise<AnomalyStatusResponse> {
+    return this.request<AnomalyStatusResponse>(`${API_V1_PREFIX}/anomaly/status`, { signal });
+  }
+
+  getAnomalySummary(signal?: AbortSignal): Promise<AnomalySummaryResponse> {
+    return this.request<AnomalySummaryResponse>(`${API_V1_PREFIX}/anomaly/summary`, { signal });
+  }
+
+  getAnomalyComparison(signal?: AbortSignal): Promise<AnomalyComparisonResponse> {
+    return this.request<AnomalyComparisonResponse>(`${API_V1_PREFIX}/anomaly/comparison`, {
+      signal,
+    });
+  }
+
+  getAnomalyDistributions(signal?: AbortSignal): Promise<AnomalyDistributionsResponse> {
+    return this.request<AnomalyDistributionsResponse>(`${API_V1_PREFIX}/anomaly/distributions`, {
+      signal,
+    });
+  }
+
+  getAnomalyThresholdAnalysis(signal?: AbortSignal): Promise<AnomalyThresholdAnalysisResponse> {
+    return this.request<AnomalyThresholdAnalysisResponse>(
+      `${API_V1_PREFIX}/anomaly/threshold-analysis`,
+      { signal },
+    );
+  }
+
+  getAnomalySupervisedComparison(signal?: AbortSignal): Promise<SupervisedVsUnsupervisedResponse> {
+    return this.request<SupervisedVsUnsupervisedResponse>(
+      `${API_V1_PREFIX}/anomaly/supervised-comparison`,
+      { signal },
+    );
+  }
+
+  getAnomalyEvaluation(signal?: AbortSignal): Promise<AnomalyEvaluationResponse> {
+    return this.request<AnomalyEvaluationResponse>(`${API_V1_PREFIX}/anomaly/evaluation`, {
+      signal,
+    });
   }
 }
 

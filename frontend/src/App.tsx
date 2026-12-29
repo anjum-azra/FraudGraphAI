@@ -4,6 +4,7 @@ import { AppShell } from "./components/AppShell";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
 import { AuditLogsPage } from "./pages/AuditLogsPage";
+import { AnomalyIntelligencePage } from "./pages/AnomalyIntelligencePage";
 import { DatasetIntelligencePage } from "./pages/DatasetIntelligencePage";
 import { FeatureIntelligencePage } from "./pages/FeatureIntelligencePage";
 import { LoginPage } from "./pages/LoginPage";
@@ -36,6 +37,7 @@ export function AppRoutes() {
           <Route path="/datasets" element={<DatasetIntelligencePage />} />
           <Route path="/features" element={<FeatureIntelligencePage />} />
           <Route path="/models" element={<ModelIntelligencePage />} />
+          <Route path="/anomaly" element={<AnomalyIntelligencePage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route
             element={<ProtectedRoute allowedRoles={["auditor", "lead_investigator", "admin"]} />}

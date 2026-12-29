@@ -10,6 +10,7 @@ const ROUTE_TITLES: Record<string, string> = {
   "/datasets": "Dataset Intelligence & EDA",
   "/features": "Feature Intelligence & Registry",
   "/models": "Model Intelligence & Evaluation",
+  "/anomaly": "Unsupervised Anomaly Intelligence",
   "/audit-logs": "Security & Governance Audit Logs",
   "/settings": "User Settings & Access Management",
 };

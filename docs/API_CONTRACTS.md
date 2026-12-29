@@ -92,6 +92,18 @@
 | `GET` | `/models/ablation` | Auth | Controlled feature-group (`A`–`D`) and shortcut-robustness ablation metrics. |
 | `GET` | `/models/benchmarks` | Auth | Measured training duration, artifact footprint, and inference P50/P95/P99 latency. |
 
+### 3.2c Unsupervised Anomaly Intelligence (Module 5 — Implemented)
+| Method | Path | Role | Description |
+|---|---|---|---|
+| `GET` | `/anomaly/status` | Auth | Anomaly detector training status, selected candidate ID, and artifact availability. |
+| `GET` | `/anomaly/versions` | Auth | Registered anomaly detectors and frozen `selected_anomaly_v1` metadata. |
+| `GET` | `/anomaly/summary` | Auth | Selected anomaly detector headline metrics, split sizes, and limitations. |
+| `GET` | `/anomaly/comparison` | Auth | Detector comparison table, validation PR/ROC curves, and feature-group results. |
+| `GET` | `/anomaly/distributions` | Auth | Normalized `(0–100)` anomaly score distributions for Validation and Held-Out Test. |
+| `GET` | `/anomaly/threshold-analysis` | Auth | Training percentile, capacity-budget, and validation sweep threshold analysis. |
+| `GET` | `/anomaly/supervised-comparison` | Auth | Supervised (M4) vs unsupervised (M5) overlap and incremental alert breakdown. |
+| `GET` | `/anomaly/evaluation` | Auth | Type/step anomaly rates, synthetic novel behavior scenarios, and benchmarks. |
+
 ### 3.3 Transaction Ingestion & Replay Simulator
 | Method | Path | Role | Description |
 |---|---|---|---|

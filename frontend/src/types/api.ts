@@ -579,3 +579,214 @@ export interface ModelBenchmarksResponse {
   figures: string[];
   measured_at_utc: string;
 }
+
+export interface AnomalyStatusResponse {
+  profile: string | null;
+  trained: boolean;
+  selected_detector_id: string | null;
+  selected_candidate_id: string | null;
+  dataset_version: string | null;
+  feature_version: string | null;
+  updated_at_utc: string | null;
+  available_artifacts: Record<string, boolean>;
+}
+
+export interface CandidateDetectorRow {
+  detector_id: string;
+  detector_key: string;
+  display_name: string;
+  label_assisted_novelty: boolean;
+  requires_scaling: boolean;
+  train_rows_used: number;
+  training_duration_seconds: number;
+  artifact_size_mb: number;
+  default_train_p99_threshold: number;
+  validation_metrics: ClassificationMetrics;
+  inference_benchmark: InferenceBenchmark;
+}
+
+export interface SelectedDetectorArtifact {
+  detector_id: string;
+  detector_version: string;
+  source_detector_id: string;
+  detector_key: string;
+  display_name: string;
+  requires_scaling: boolean;
+  selected_threshold: number;
+  training_duration_seconds: number;
+  artifact_size_mb: number;
+  artifact_sha256: string;
+  normalizer: Record<string, number>;
+  validation_metrics: ClassificationMetrics;
+  test_metrics: ClassificationMetrics;
+  inference_benchmark: InferenceBenchmark;
+}
+
+export interface AnomalySummaryResponse {
+  profile: string;
+  dataset_version: string;
+  feature_version: string;
+  selected_detector_id: string;
+  selected_candidate_id: string;
+  selected_detector: SelectedDetectorArtifact;
+  split_sizes: Record<string, number>;
+  total_pipeline_duration_seconds: number;
+  peak_traced_memory_mb: number;
+  limitations: string[];
+}
+
+export interface AnomalyComparisonResponse {
+  dataset_version: string;
+  feature_version: string;
+  selection_criterion: string;
+  selected_candidate_id: string;
+  selected_detector: SelectedDetectorArtifact;
+  detectors: CandidateDetectorRow[];
+  validation_curves: Record<string, ModelCurveSample>;
+  feature_group_comparison: Array<{
+    group_name: string;
+    feature_count: number;
+    training_duration_seconds: number;
+    validation_pr_auc: number;
+    validation_roc_auc: number;
+    validation_f1_at_p99: number;
+    validation_fpr_at_p99: number;
+  }>;
+}
+
+export interface ScoreDistributionSplit {
+  overall: { count: number; mean: number; median: number; p95: number; p99: number; max: number };
+  genuine: { count: number; mean: number; median: number; p95: number; p99: number; max: number };
+  fraud: { count: number; mean: number; median: number; p95: number; p99: number; max: number };
+  histogram: Array<{ bin_start: number; bin_end: number; count: number }>;
+}
+
+export interface AnomalyDistributionsResponse {
+  detector_id: string;
+  display_name: string;
+  score_disclaimer: string;
+  validation: ScoreDistributionSplit;
+  test: ScoreDistributionSplit;
+}
+
+export interface AnomalyThresholdRow {
+  strategy: string;
+  threshold_score: number;
+  precision: number;
+  recall: number;
+  f1_score: number;
+  fpr: number;
+  predicted_alerts: number;
+  alert_rate_pct: number;
+  missed_fraud: number;
+  expected_cost_loss: number;
+}
+
+export interface AnomalyThresholdAnalysisResponse {
+  selection_reason: string;
+  cost_fp: number;
+  cost_fn: number;
+  max_alert_rate_pct: number;
+  selected_threshold: number;
+  selected_validation_metrics: AnomalyThresholdRow;
+  capacity_budget_metrics: AnomalyThresholdRow;
+  best_f1_metrics: AnomalyThresholdRow;
+  training_percentile_strategies: AnomalyThresholdRow[];
+  sweep: AnomalyThresholdRow[];
+}
+
+export interface OverlapSplitReport {
+  split: string;
+  total_rows: number;
+  total_fraud: number;
+  detected_by_both: number;
+  detected_only_supervised: number;
+  detected_only_anomaly: number;
+  missed_by_both: number;
+  supervised_alerts: number;
+  anomaly_alerts: number;
+  combined_union_alerts: number;
+  supervised_fp: number;
+  anomaly_fp: number;
+  additional_genuine_fp_from_anomaly: number;
+  additional_alert_volume_pct: number;
+  justifies_additional_fp_at_25_to_1_cost: boolean;
+  assessment: string;
+}
+
+export interface SupervisedVsUnsupervisedResponse {
+  supervised_model: {
+    available: boolean;
+    model_id?: string;
+    display_name?: string;
+    threshold?: number;
+  };
+  anomaly_detector: {
+    detector_id: string;
+    display_name: string;
+    threshold: number;
+  };
+  validation: OverlapSplitReport | null;
+  test: OverlapSplitReport | null;
+}
+
+export interface AnomalyEvaluationResponse {
+  profile: string;
+  total_pipeline_duration_seconds: number;
+  peak_traced_memory_mb: number;
+  split_sizes: Record<string, number>;
+  selected_detector: SelectedDetectorArtifact;
+  validation_breakdown: {
+    by_transaction_type: Array<{
+      type: string;
+      total: number;
+      flagged_anomalies: number;
+      anomaly_rate_pct: number;
+      flagged_fraud: number;
+      flagged_genuine: number;
+      mean_anomaly_score: number;
+    }>;
+    by_step: Array<{
+      step: number;
+      total: number;
+      flagged_anomalies: number;
+      anomaly_rate_pct: number;
+      mean_anomaly_score: number;
+    }>;
+  };
+  test_breakdown: {
+    by_transaction_type: Array<{
+      type: string;
+      total: number;
+      flagged_anomalies: number;
+      anomaly_rate_pct: number;
+      flagged_fraud: number;
+      flagged_genuine: number;
+      mean_anomaly_score: number;
+    }>;
+    by_step: Array<{
+      step: number;
+      total: number;
+      flagged_anomalies: number;
+      anomaly_rate_pct: number;
+      mean_anomaly_score: number;
+    }>;
+  };
+  novel_behavior_experiments: {
+    is_synthetic: boolean;
+    disclaimer?: string;
+    scenarios: Array<{
+      scenario: string;
+      is_synthetic: boolean;
+      tx_type: string;
+      amount: number;
+      raw_anomaly_score: number;
+      normalized_anomaly_score: number;
+      flagged_at_selected_threshold: boolean;
+      behavioral_indicators: string[];
+    }>;
+  };
+  limitations: string[];
+  figures: string[];
+  measured_at_utc: string;
+}

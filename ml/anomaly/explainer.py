@@ -43,13 +43,15 @@ def generate_behavioral_indicators(
         indicators.append("Transaction amount exceeds account's prior maximum.")
     if amt_bal_ratio >= 0.95 and amt > 0.0:
         indicators.append(
-            f"Transaction uses a high share of pre-transaction origin balance (ratio {amt_bal_ratio:.2f})."
+            "Transaction uses a high share of pre-transaction origin balance "
+            f"(ratio {amt_bal_ratio:.2f})."
         )
     if exceeds_bal > 0.5:
         indicators.append("Requested amount exceeds reported pre-transaction origin balance.")
     if tx_1h >= 3.0 or vel_ratio >= 0.5:
         indicators.append(
-            f"Elevated short-term velocity observed (1h count={int(tx_1h)}, 24h count={int(tx_24h)})."
+            f"Elevated short-term velocity observed "
+            f"(1h count={int(tx_1h)}, 24h count={int(tx_24h)})."
         )
     if first_cp > 0.5 and orig_cold < 0.5:
         indicators.append("Transaction targets a previously unseen destination counterparty.")

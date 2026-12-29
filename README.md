@@ -2,7 +2,7 @@
 
 **Explainable Graph-Based Financial Fraud Detection and Risk Intelligence Platform**
 
-> **Current Implementation Status:** Modules 1–4 implemented and verified on real PaySim (`lightweight` profile: `261,111` rows, `113` causal features, `9` trained candidate runs across `5` model families, `selected_model_v1` frozen & verified). Modules 5–10 remain scheduled per [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
+> **Current Implementation Status:** Modules 1–5 implemented and verified on real PaySim (`lightweight` profile: `261,111` rows, `113` causal features, `9` supervised candidate runs + `4` anomaly detectors, `selected_model_v1` & `selected_anomaly_v1` frozen & verified). Modules 6–10 remain scheduled per [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
 
 > **Governance Disclaimer:** FraudGraph AI processes only public/synthetic datasets and produces **risk indicators for investigative triage—never proof of criminal activity**. Consequential decisions require human investigator review.
 
@@ -151,6 +151,20 @@ Individual step scripts are also available:
 # Score one validation feature row or one raw sample transaction
 .\.venv\Scripts\python.exe scripts/predict_transaction.py --row-index 0
 .\.venv\Scripts\python.exe scripts/predict_transaction.py --raw-sample
+```
+
+### Module 5 — Unsupervised Anomaly Detection (PowerShell)
+
+```powershell
+# Train Isolation Forest, LOF (novelty=True), Statistical Baseline + compare with M4
+.\.venv\Scripts\python.exe scripts/train_anomaly.py
+
+# Re-verify frozen artifact (artifacts/anomaly/selected_anomaly_v1)
+.\.venv\Scripts\python.exe scripts/evaluate_anomaly.py
+
+# Score one validation feature row or one raw sample transaction with behavioral indicators
+.\.venv\Scripts\python.exe scripts/score_anomaly.py --row-index 0
+.\.venv\Scripts\python.exe scripts/score_anomaly.py --raw-sample
 ```
 
 ---
