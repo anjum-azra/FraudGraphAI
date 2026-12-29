@@ -1,0 +1,725 @@
+{
+  "partition": "train",
+  "row_count": 182111,
+  "feature_count": 113,
+  "missing_value_pct": {},
+  "infinite_value_counts": {},
+  "constant_features": [
+    "origin_is_merchant",
+    "simulated_day_index",
+    "origin_previous_incoming_count",
+    "origin_historical_total_received",
+    "origin_historical_amount_std",
+    "destination_previous_outgoing_count",
+    "destination_historical_total_sent",
+    "origin_amount_received_last_1h",
+    "destination_amount_sent_last_1h",
+    "origin_amount_received_last_6h",
+    "destination_amount_sent_last_6h",
+    "origin_amount_received_last_24h",
+    "destination_amount_sent_last_24h",
+    "origin_amount_received_last_72h",
+    "destination_amount_sent_last_72h",
+    "origin_transaction_amount_zscore",
+    "origin_insufficient_history_flag",
+    "first_time_counterparty_indicator",
+    "previous_pair_transaction_count",
+    "previous_pair_total_amount",
+    "previous_pair_mean_amount",
+    "time_since_previous_pair_transaction",
+    "first_time_relationship_indicator",
+    "previous_reverse_direction_transaction_count"
+  ],
+  "near_constant_features": [
+    "origin_previous_transaction_count",
+    "origin_previous_outgoing_count",
+    "origin_historical_total_sent",
+    "origin_historical_mean_amount",
+    "origin_historical_max_amount",
+    "origin_unique_counterparty_count",
+    "origin_time_since_last_transaction",
+    "origin_previous_same_type_count",
+    "origin_cold_start_flag",
+    "origin_amount_relative_to_historical_mean",
+    "origin_amount_relative_to_historical_max",
+    "origin_tx_count_last_1h",
+    "origin_amount_sent_last_1h",
+    "origin_mean_amount_last_1h",
+    "origin_unique_recipients_last_1h",
+    "origin_tx_count_last_6h",
+    "origin_amount_sent_last_6h",
+    "origin_mean_amount_last_6h",
+    "origin_unique_recipients_last_6h",
+    "origin_tx_count_last_24h",
+    "origin_amount_sent_last_24h",
+    "origin_mean_amount_last_24h",
+    "origin_unique_recipients_last_24h",
+    "origin_tx_count_last_72h",
+    "origin_amount_sent_last_72h",
+    "origin_mean_amount_last_72h",
+    "origin_unique_recipients_last_72h",
+    "origin_short_to_long_activity_ratio",
+    "origin_short_to_long_amount_ratio",
+    "origin_time_since_prev_tx",
+    "origin_amount_to_historical_mean_ratio",
+    "origin_amount_above_historical_max",
+    "origin_unusual_transaction_type_flag",
+    "origin_counterparty_diversity"
+  ],
+  "duplicate_feature_pairs": [
+    [
+      "destination_is_merchant",
+      "type_PAYMENT"
+    ],
+    [
+      "simulated_step",
+      "simulated_hour_of_day"
+    ],
+    [
+      "origin_previous_transaction_count",
+      "origin_previous_outgoing_count"
+    ],
+    [
+      "origin_historical_total_sent",
+      "origin_historical_mean_amount"
+    ],
+    [
+      "origin_historical_total_sent",
+      "origin_historical_max_amount"
+    ],
+    [
+      "origin_previous_transaction_count",
+      "origin_unique_counterparty_count"
+    ],
+    [
+      "destination_previous_transaction_count",
+      "destination_previous_incoming_count"
+    ],
+    [
+      "destination_previous_transaction_count",
+      "destination_unique_counterparty_count"
+    ],
+    [
+      "origin_amount_sent_last_1h",
+      "origin_mean_amount_last_1h"
+    ],
+    [
+      "origin_tx_count_last_1h",
+      "origin_unique_recipients_last_1h"
+    ],
+    [
+      "destination_tx_count_last_1h",
+      "destination_unique_senders_last_1h"
+    ],
+    [
+      "origin_previous_transaction_count",
+      "origin_tx_count_last_6h"
+    ],
+    [
+      "origin_historical_total_sent",
+      "origin_amount_sent_last_6h"
+    ],
+    [
+      "origin_historical_total_sent",
+      "origin_mean_amount_last_6h"
+    ],
+    [
+      "origin_previous_transaction_count",
+      "origin_unique_recipients_last_6h"
+    ],
+    [
+      "destination_tx_count_last_6h",
+      "destination_unique_senders_last_6h"
+    ],
+    [
+      "origin_previous_transaction_count",
+      "origin_tx_count_last_24h"
+    ],
+    [
+      "origin_historical_total_sent",
+      "origin_amount_sent_last_24h"
+    ],
+    [
+      "origin_historical_total_sent",
+      "origin_mean_amount_last_24h"
+    ],
+    [
+      "origin_previous_transaction_count",
+      "origin_unique_recipients_last_24h"
+    ],
+    [
+      "destination_previous_transaction_count",
+      "destination_tx_count_last_24h"
+    ],
+    [
+      "destination_historical_total_received",
+      "destination_amount_received_last_24h"
+    ],
+    [
+      "destination_previous_transaction_count",
+      "destination_unique_senders_last_24h"
+    ],
+    [
+      "origin_previous_transaction_count",
+      "origin_tx_count_last_72h"
+    ],
+    [
+      "origin_historical_total_sent",
+      "origin_amount_sent_last_72h"
+    ],
+    [
+      "origin_historical_total_sent",
+      "origin_mean_amount_last_72h"
+    ],
+    [
+      "origin_previous_transaction_count",
+      "origin_unique_recipients_last_72h"
+    ],
+    [
+      "destination_previous_transaction_count",
+      "destination_tx_count_last_72h"
+    ],
+    [
+      "destination_historical_total_received",
+      "destination_amount_received_last_72h"
+    ],
+    [
+      "destination_mean_amount_last_24h",
+      "destination_mean_amount_last_72h"
+    ],
+    [
+      "destination_previous_transaction_count",
+      "destination_unique_senders_last_72h"
+    ],
+    [
+      "origin_time_since_last_transaction",
+      "origin_time_since_prev_tx"
+    ],
+    [
+      "origin_previous_transaction_count",
+      "origin_counterparty_diversity"
+    ]
+  ],
+  "high_correlation_pairs": [
+    {
+      "feature_a": "origin_balance_before",
+      "feature_b": "origin_balance_after_hypothetical_transfer",
+      "abs_pearson_r": 0.999
+    },
+    {
+      "feature_a": "destination_is_merchant",
+      "feature_b": "type_PAYMENT",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "simulated_step",
+      "feature_b": "elapsed_simulation_hours",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "simulated_step",
+      "feature_b": "simulated_hour_of_day",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "simulated_step",
+      "feature_b": "hour_cos",
+      "abs_pearson_r": 0.9646
+    },
+    {
+      "feature_a": "elapsed_simulation_hours",
+      "feature_b": "simulated_hour_of_day",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "elapsed_simulation_hours",
+      "feature_b": "hour_cos",
+      "abs_pearson_r": 0.9646
+    },
+    {
+      "feature_a": "simulated_hour_of_day",
+      "feature_b": "hour_cos",
+      "abs_pearson_r": 0.9646
+    },
+    {
+      "feature_a": "origin_previous_transaction_count",
+      "feature_b": "origin_previous_outgoing_count",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_previous_transaction_count",
+      "feature_b": "origin_unique_counterparty_count",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_previous_transaction_count",
+      "feature_b": "origin_cold_start_flag",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_previous_transaction_count",
+      "feature_b": "origin_tx_count_last_6h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_previous_transaction_count",
+      "feature_b": "origin_unique_recipients_last_6h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_previous_transaction_count",
+      "feature_b": "origin_tx_count_last_24h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_previous_transaction_count",
+      "feature_b": "origin_unique_recipients_last_24h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_previous_transaction_count",
+      "feature_b": "origin_tx_count_last_72h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_previous_transaction_count",
+      "feature_b": "origin_unique_recipients_last_72h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_previous_transaction_count",
+      "feature_b": "origin_counterparty_diversity",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_previous_outgoing_count",
+      "feature_b": "origin_unique_counterparty_count",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_previous_outgoing_count",
+      "feature_b": "origin_cold_start_flag",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_previous_outgoing_count",
+      "feature_b": "origin_tx_count_last_6h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_previous_outgoing_count",
+      "feature_b": "origin_unique_recipients_last_6h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_previous_outgoing_count",
+      "feature_b": "origin_tx_count_last_24h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_previous_outgoing_count",
+      "feature_b": "origin_unique_recipients_last_24h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_previous_outgoing_count",
+      "feature_b": "origin_tx_count_last_72h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_previous_outgoing_count",
+      "feature_b": "origin_unique_recipients_last_72h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_previous_outgoing_count",
+      "feature_b": "origin_counterparty_diversity",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_historical_total_sent",
+      "feature_b": "origin_historical_mean_amount",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_historical_total_sent",
+      "feature_b": "origin_historical_max_amount",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_historical_total_sent",
+      "feature_b": "origin_tx_count_last_1h",
+      "abs_pearson_r": 0.9996
+    },
+    {
+      "feature_a": "origin_historical_total_sent",
+      "feature_b": "origin_amount_sent_last_1h",
+      "abs_pearson_r": 0.9996
+    },
+    {
+      "feature_a": "origin_historical_total_sent",
+      "feature_b": "origin_mean_amount_last_1h",
+      "abs_pearson_r": 0.9996
+    },
+    {
+      "feature_a": "origin_historical_total_sent",
+      "feature_b": "origin_unique_recipients_last_1h",
+      "abs_pearson_r": 0.9996
+    },
+    {
+      "feature_a": "origin_historical_total_sent",
+      "feature_b": "origin_amount_sent_last_6h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_historical_total_sent",
+      "feature_b": "origin_mean_amount_last_6h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_historical_total_sent",
+      "feature_b": "origin_amount_sent_last_24h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_historical_total_sent",
+      "feature_b": "origin_mean_amount_last_24h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_historical_total_sent",
+      "feature_b": "origin_amount_sent_last_72h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_historical_total_sent",
+      "feature_b": "origin_mean_amount_last_72h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_historical_total_sent",
+      "feature_b": "origin_short_to_long_activity_ratio",
+      "abs_pearson_r": 0.9961
+    },
+    {
+      "feature_a": "origin_historical_total_sent",
+      "feature_b": "origin_short_to_long_amount_ratio",
+      "abs_pearson_r": 0.9961
+    },
+    {
+      "feature_a": "origin_historical_mean_amount",
+      "feature_b": "origin_historical_max_amount",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_historical_mean_amount",
+      "feature_b": "origin_tx_count_last_1h",
+      "abs_pearson_r": 0.9996
+    },
+    {
+      "feature_a": "origin_historical_mean_amount",
+      "feature_b": "origin_amount_sent_last_1h",
+      "abs_pearson_r": 0.9996
+    },
+    {
+      "feature_a": "origin_historical_mean_amount",
+      "feature_b": "origin_mean_amount_last_1h",
+      "abs_pearson_r": 0.9996
+    },
+    {
+      "feature_a": "origin_historical_mean_amount",
+      "feature_b": "origin_unique_recipients_last_1h",
+      "abs_pearson_r": 0.9996
+    },
+    {
+      "feature_a": "origin_historical_mean_amount",
+      "feature_b": "origin_amount_sent_last_6h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_historical_mean_amount",
+      "feature_b": "origin_mean_amount_last_6h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_historical_mean_amount",
+      "feature_b": "origin_amount_sent_last_24h",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "origin_historical_mean_amount",
+      "feature_b": "origin_mean_amount_last_24h",
+      "abs_pearson_r": 1.0
+    }
+  ],
+  "cold_start_stats": {
+    "origin_cold_start_pct": 99.9984,
+    "destination_cold_start_pct": 58.7153
+  },
+  "group_dimensionality": {
+    "A_transaction_baseline": 17,
+    "B_transaction_and_temporal": 23,
+    "C_behavioral_enhanced": 105,
+    "D_relationship_enhanced": 113,
+    "E_graph_enhanced_reserved": 0,
+    "no_balance_ablation": 105,
+    "no_absolute_time_ablation": 110
+  },
+  "top_training_spearman_associations": [
+    {
+      "feature": "type_TRANSFER",
+      "spearman_rho": 0.0408
+    },
+    {
+      "feature": "amount_exceeds_available_balance",
+      "spearman_rho": -0.0266
+    },
+    {
+      "feature": "simulated_step",
+      "spearman_rho": -0.0265
+    },
+    {
+      "feature": "elapsed_simulation_hours",
+      "spearman_rho": -0.0265
+    },
+    {
+      "feature": "simulated_hour_of_day",
+      "spearman_rho": -0.0265
+    },
+    {
+      "feature": "hour_cos",
+      "spearman_rho": 0.0265
+    },
+    {
+      "feature": "origin_balance_after_hypothetical_transfer",
+      "spearman_rho": -0.0235
+    },
+    {
+      "feature": "destination_is_merchant",
+      "spearman_rho": -0.0214
+    },
+    {
+      "feature": "type_PAYMENT",
+      "spearman_rho": -0.0214
+    },
+    {
+      "feature": "amount_to_destination_balance_ratio",
+      "spearman_rho": 0.0185
+    },
+    {
+      "feature": "origin_zero_balance_flag",
+      "spearman_rho": -0.0162
+    },
+    {
+      "feature": "destination_balance_before",
+      "spearman_rho": -0.0154
+    },
+    {
+      "feature": "hour_sin",
+      "spearman_rho": 0.0149
+    },
+    {
+      "feature": "type_CASH_IN",
+      "spearman_rho": -0.0142
+    },
+    {
+      "feature": "destination_mean_amount_last_6h",
+      "spearman_rho": -0.0133
+    }
+  ],
+  "sample_numeric_distributions": {
+    "transaction_amount": {
+      "min": 0.32,
+      "median": 66214.98,
+      "mean": 180504.703,
+      "std": 333243.9756,
+      "max": 10000000.0
+    },
+    "origin_balance_before": {
+      "min": 0.0,
+      "median": 19765.0,
+      "mean": 887999.3619,
+      "std": 2801240.3254,
+      "max": 38939424.03
+    },
+    "destination_balance_before": {
+      "min": 0.0,
+      "median": 43996.48,
+      "mean": 930527.8291,
+      "std": 2375308.9423,
+      "max": 39039582.05
+    },
+    "origin_is_merchant": {
+      "min": 0.0,
+      "median": 0.0,
+      "mean": 0.0,
+      "std": 0.0,
+      "max": 0.0
+    },
+    "destination_is_merchant": {
+      "min": 0.0,
+      "median": 0.0,
+      "mean": 0.3719,
+      "std": 0.4833,
+      "max": 1.0
+    },
+    "origin_zero_balance_flag": {
+      "min": 0.0,
+      "median": 0.0,
+      "mean": 0.321,
+      "std": 0.4669,
+      "max": 1.0
+    },
+    "destination_zero_balance_flag": {
+      "min": 0.0,
+      "median": 0.0,
+      "mean": 0.4396,
+      "std": 0.4963,
+      "max": 1.0
+    },
+    "log_transaction_amount": {
+      "min": 0.2776,
+      "median": 11.1007,
+      "mean": 10.7985,
+      "std": 1.8959,
+      "max": 16.1181
+    },
+    "amount_to_origin_balance_ratio": {
+      "min": 0.0,
+      "median": 4.3997,
+      "mean": 53397.6539,
+      "std": 151227.7901,
+      "max": 1000000.0
+    },
+    "amount_to_destination_balance_ratio": {
+      "min": 0.0,
+      "median": 3.4055,
+      "mean": 23676.0189,
+      "std": 96524.6569,
+      "max": 1000000.0
+    },
+    "origin_balance_after_hypothetical_transfer": {
+      "min": 0.0,
+      "median": 0.0,
+      "mean": 905403.6242,
+      "std": 2838417.8313,
+      "max": 38946233.02
+    },
+    "amount_exceeds_available_balance": {
+      "min": 0.0,
+      "median": 1.0,
+      "mean": 0.5338,
+      "std": 0.4989,
+      "max": 1.0
+    },
+    "type_CASH_IN": {
+      "min": 0.0,
+      "median": 0.0,
+      "mean": 0.206,
+      "std": 0.4044,
+      "max": 1.0
+    },
+    "type_CASH_OUT": {
+      "min": 0.0,
+      "median": 0.0,
+      "mean": 0.3297,
+      "std": 0.4701,
+      "max": 1.0
+    },
+    "type_DEBIT": {
+      "min": 0.0,
+      "median": 0.0,
+      "mean": 0.0088,
+      "std": 0.0932,
+      "max": 1.0
+    },
+    "type_PAYMENT": {
+      "min": 0.0,
+      "median": 0.0,
+      "mean": 0.3719,
+      "std": 0.4833,
+      "max": 1.0
+    },
+    "type_TRANSFER": {
+      "min": 0.0,
+      "median": 0.0,
+      "mean": 0.0837,
+      "std": 0.2769,
+      "max": 1.0
+    },
+    "simulated_step": {
+      "min": 1.0,
+      "median": 10.0,
+      "mean": 9.7777,
+      "std": 2.0038,
+      "max": 12.0
+    },
+    "elapsed_simulation_hours": {
+      "min": 0.0,
+      "median": 9.0,
+      "mean": 8.7777,
+      "std": 2.0038,
+      "max": 11.0
+    },
+    "simulated_hour_of_day": {
+      "min": 1.0,
+      "median": 10.0,
+      "mean": 9.7777,
+      "std": 2.0038,
+      "max": 12.0
+    },
+    "simulated_day_index": {
+      "min": 0.0,
+      "median": 0.0,
+      "mean": 0.0,
+      "std": 0.0,
+      "max": 0.0
+    },
+    "hour_sin": {
+      "min": 0.0,
+      "median": 0.5,
+      "mean": 0.4585,
+      "std": 0.3112,
+      "max": 1.0
+    },
+    "hour_cos": {
+      "min": -1.0,
+      "median": -0.866,
+      "mean": -0.7571,
+      "std": 0.346,
+      "max": 0.9659
+    },
+    "origin_previous_transaction_count": {
+      "min": 0.0,
+      "median": 0.0,
+      "mean": 0.0,
+      "std": 0.0041,
+      "max": 1.0
+    },
+    "origin_previous_outgoing_count": {
+      "min": 0.0,
+      "median": 0.0,
+      "mean": 0.0,
+      "std": 0.0041,
+      "max": 1.0
+    }
+  },
+  "zero_sparsity_pct_top15": {
+    "origin_is_merchant": 100.0,
+    "simulated_day_index": 100.0,
+    "origin_previous_transaction_count": 100.0,
+    "origin_previous_outgoing_count": 100.0,
+    "origin_previous_incoming_count": 100.0,
+    "origin_historical_total_sent": 100.0,
+    "origin_historical_total_received": 100.0,
+    "origin_historical_mean_amount": 100.0,
+    "origin_historical_max_amount": 100.0,
+    "origin_historical_amount_std": 100.0,
+    "origin_unique_counterparty_count": 100.0,
+    "origin_previous_same_type_count": 100.0,
+    "origin_amount_relative_to_historical_max": 100.0,
+    "destination_previous_outgoing_count": 100.0,
+    "destination_historical_total_sent": 100.0
+  },
+  "note": "Constant or correlated features are documented here without blind deletion; tree models vs linear models handle collinearity differently in Module 4."
+}

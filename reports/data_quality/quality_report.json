@@ -1,0 +1,42 @@
+{
+  "dataset_label": "PaySim (lightweight)",
+  "total_rows": 261111,
+  "total_columns": 11,
+  "validation_passed": true,
+  "hard_error_count": 0,
+  "invalid_data": {
+    "missing_columns": [],
+    "unexpected_columns": [],
+    "invalid_dtypes": [],
+    "missing_values": {},
+    "infinite_values": {},
+    "invalid_transaction_type_count": 0,
+    "invalid_transaction_type_samples": [],
+    "negative_amount_count": 0,
+    "negative_balance_counts": {},
+    "invalid_step_count": 0,
+    "invalid_label_counts": {},
+    "invalid_account_id_counts": {}
+  },
+  "valid_unusual_data": {
+    "exact_duplicate_rows": 0,
+    "exact_duplicate_pct": 0.0,
+    "zero_amount_rows": 0,
+    "zero_amount_pct": 0.0
+  },
+  "potential_fraud_indicators": {
+    "transfer_or_cash_out_rows": 111773,
+    "transfer_or_cash_out_pct": 42.8067,
+    "full_origin_balance_drain_rows": 58162,
+    "full_origin_balance_drain_pct": 22.2748
+  },
+  "simulator_behavior": {
+    "origin_balance_math_mismatch_rows": 151896,
+    "origin_balance_math_mismatch_pct": 58.173,
+    "dest_balance_math_mismatch_rows": 208704,
+    "dest_balance_math_mismatch_pct": 79.9292,
+    "merchant_dest_zero_balance_rows": 92557,
+    "merchant_dest_zero_balance_pct": 35.4474,
+    "note": "PaySim frequently records 0.0 balances for 'M*' merchant destinations and exhibits balance-equation mismatches on simulated drains/cancels. These rows are preserved intact rather than removed."
+  }
+}

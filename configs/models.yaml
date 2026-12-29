@@ -1,0 +1,46 @@
+# FraudGraph AI — Module 4 Supervised Model Training & Evaluation Configuration
+
+random_seed: 42
+profile: "lightweight"
+
+paths:
+  feature_manifest: "data/processed/features/v1/feature_manifest.json"
+  feature_registry: "data/processed/features/v1/feature_registry.json"
+  preprocessing_pipeline: "artifacts/preprocessing/preprocessing_pipeline.joblib"
+  models_dir: "artifacts/models"
+  reports_dir: "reports/models"
+  figures_dir: "reports/models/figures"
+
+training:
+  n_jobs: 2
+  cv_splits: 3
+  hpo_n_iter: 4
+  models_to_train:
+    - "dummy"
+    - "logistic_regression"
+    - "random_forest"
+    - "xgboost"
+    - "lightgbm"
+  run_unweighted_comparison: true
+
+ablation:
+  base_model: "lightgbm"
+  groups:
+    - "A_transaction_baseline"
+    - "B_transaction_and_temporal"
+    - "C_behavioral_enhanced"
+    - "D_relationship_enhanced"
+    - "no_balance_ablation"
+    - "no_absolute_time_ablation"
+
+thresholding:
+  cost_fp: 1.0
+  cost_fn: 25.0
+  grid_steps: 99
+
+calibration:
+  methods:
+    - "uncalibrated"
+    - "sigmoid"
+    - "isotonic"
+  n_bins: 10

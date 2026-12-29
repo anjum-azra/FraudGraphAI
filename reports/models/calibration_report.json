@@ -1,0 +1,123 @@
+{
+  "best_method": "isotonic",
+  "selection_criterion": "Lowest validation Brier score (fitted strictly inside training CV folds).",
+  "methods": {
+    "uncalibrated": {
+      "brier_score": 0.000227,
+      "mean_abs_calibration_error": 0.000141,
+      "mean_predicted_prob": 0.000389,
+      "observed_positive_rate": 0.000373,
+      "reliability_bins": [
+        {
+          "mean_predicted": 1e-05,
+          "fraction_positive": 0.0
+        },
+        {
+          "mean_predicted": 2e-05,
+          "fraction_positive": 0.0
+        },
+        {
+          "mean_predicted": 4e-05,
+          "fraction_positive": 0.0
+        },
+        {
+          "mean_predicted": 8e-05,
+          "fraction_positive": 0.00015
+        },
+        {
+          "mean_predicted": 9e-05,
+          "fraction_positive": 0.0
+        },
+        {
+          "mean_predicted": 9e-05,
+          "fraction_positive": 0.0
+        },
+        {
+          "mean_predicted": 0.00011,
+          "fraction_positive": 0.0
+        },
+        {
+          "mean_predicted": 0.00017,
+          "fraction_positive": 0.0
+        },
+        {
+          "mean_predicted": 0.00031,
+          "fraction_positive": 0.0
+        },
+        {
+          "mean_predicted": 0.00297,
+          "fraction_positive": 0.00346
+        }
+      ]
+    },
+    "sigmoid": {
+      "brier_score": 0.000157,
+      "mean_abs_calibration_error": 0.000127,
+      "mean_predicted_prob": 0.000244,
+      "observed_positive_rate": 0.000373,
+      "reliability_bins": [
+        {
+          "mean_predicted": 0.0,
+          "fraction_positive": 0.0
+        },
+        {
+          "mean_predicted": 0.0,
+          "fraction_positive": 0.0
+        },
+        {
+          "mean_predicted": 0.0,
+          "fraction_positive": 0.0
+        },
+        {
+          "mean_predicted": 0.0,
+          "fraction_positive": 0.00023
+        },
+        {
+          "mean_predicted": 0.0,
+          "fraction_positive": 0.0
+        },
+        {
+          "mean_predicted": 0.0,
+          "fraction_positive": 0.00027
+        },
+        {
+          "mean_predicted": 0.0,
+          "fraction_positive": 0.0
+        },
+        {
+          "mean_predicted": 0.0,
+          "fraction_positive": 0.0
+        },
+        {
+          "mean_predicted": 0.0,
+          "fraction_positive": 0.0
+        },
+        {
+          "mean_predicted": 0.00244,
+          "fraction_positive": 0.0032
+        }
+      ]
+    },
+    "isotonic": {
+      "brier_score": 0.000129,
+      "mean_abs_calibration_error": 0.000413,
+      "mean_predicted_prob": 0.000238,
+      "observed_positive_rate": 0.000373,
+      "reliability_bins": [
+        {
+          "mean_predicted": 1e-05,
+          "fraction_positive": 4e-05
+        },
+        {
+          "mean_predicted": 2e-05,
+          "fraction_positive": 0.00015
+        },
+        {
+          "mean_predicted": 0.00276,
+          "fraction_positive": 0.00385
+        }
+      ]
+    }
+  },
+  "note": "Class weighting shifts raw predicted probabilities upward relative to base rate; PaySim probabilities reflect simulated risk rather than real-world banking prevalence."
+}

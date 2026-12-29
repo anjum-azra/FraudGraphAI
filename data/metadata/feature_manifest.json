@@ -1,0 +1,166 @@
+{
+  "target_column": "isFraud",
+  "entity_identifier_columns": [
+    "nameOrig",
+    "nameDest"
+  ],
+  "model_eligible_base_columns": [
+    "step",
+    "type",
+    "amount",
+    "oldbalanceOrg",
+    "oldbalanceDest"
+  ],
+  "excluded_columns": {
+    "isFraud": {
+      "category": "target_variable",
+      "reason": "Ground-truth target variable; never allowed as a model input feature."
+    },
+    "isFlaggedFraud": {
+      "category": "legacy_flag_leakage",
+      "reason": "Legacy simulator rule flag (>200,000 TRANSFER); creates shortcut learning and policy leakage if passed as a predictive input."
+    },
+    "newbalanceOrig": {
+      "category": "post_transaction_leakage",
+      "reason": "Originator balance AFTER transaction completes; unavailable before transaction authorization and exposes simulator zeroing artifacts."
+    },
+    "newbalanceDest": {
+      "category": "post_transaction_leakage",
+      "reason": "Destination balance AFTER transaction completes; unavailable before transaction authorization."
+    },
+    "nameOrig": {
+      "category": "entity_identifier",
+      "reason": "Raw account identifier preserved for historical point-in-time aggregations and graph edges; must not be encoded directly as an ordinary numeric/one-hot feature."
+    },
+    "nameDest": {
+      "category": "entity_identifier",
+      "reason": "Raw counterparty identifier preserved for historical point-in-time aggregations and graph edges; must not be encoded directly as an ordinary numeric/one-hot feature."
+    }
+  },
+  "data_dictionary": [
+    {
+      "column_name": "step",
+      "data_type": "int32",
+      "business_meaning": "Simulated time unit (~1 hour of simulation time, 1..743).",
+      "example_values": "1, 24, 350, 743",
+      "missing_value_behavior": "Required non-null positive integer; cannot be inferred if missing.",
+      "available_before_authorization": true,
+      "model_training_suitability": "Eligible for temporal ordering, chronological splitting, and window features.",
+      "leakage_risk": "Low if splits are strictly chronological; high if randomly shuffled across time."
+    },
+    {
+      "column_name": "type",
+      "data_type": "string / categorical",
+      "business_meaning": "Transaction channel: CASH_IN, CASH_OUT, DEBIT, PAYMENT, or TRANSFER.",
+      "example_values": "PAYMENT, TRANSFER, CASH_OUT",
+      "missing_value_behavior": "Required non-null category from the 5 approved PaySim types.",
+      "available_before_authorization": true,
+      "model_training_suitability": "Eligible after training-only encoding (one-hot/categorical).",
+      "leakage_risk": "None when encoder is fitted on training partition only."
+    },
+    {
+      "column_name": "amount",
+      "data_type": "float64",
+      "business_meaning": "Transaction monetary amount in simulated currency units.",
+      "example_values": "181.00, 9839.64, 186100.00",
+      "missing_value_behavior": "Required non-null, finite, non-negative float.",
+      "available_before_authorization": true,
+      "model_training_suitability": "Eligible primary numeric feature and basis for log/rolling aggregations.",
+      "leakage_risk": "None at tx level; historical aggregations must exclude current/future steps."
+    },
+    {
+      "column_name": "nameOrig",
+      "data_type": "string",
+      "business_meaning": "Originating account ID ('C...' customer or 'M...' merchant).",
+      "example_values": "C1231006815, C1666544295",
+      "missing_value_behavior": "Required non-empty identifier.",
+      "available_before_authorization": true,
+      "model_training_suitability": "Identifier only; use for point-in-time behavioral/graph grouping, NOT raw features.",
+      "leakage_risk": "High overfitting/memorization risk if one-hot or target-encoded naively."
+    },
+    {
+      "column_name": "oldbalanceOrg",
+      "data_type": "float64",
+      "business_meaning": "Originator balance immediately prior to the transaction.",
+      "example_values": "170136.00, 0.00",
+      "missing_value_behavior": "Required finite non-negative float; 0.0 can reflect zero or unrecorded balance.",
+      "available_before_authorization": true,
+      "model_training_suitability": "Eligible pre-transaction balance feature (with zero-balance caveats).",
+      "leakage_risk": "Low when used as pre-tx state; watch simulator zeroing correlations."
+    },
+    {
+      "column_name": "newbalanceOrig",
+      "data_type": "float64",
+      "business_meaning": "Originator balance AFTER transaction settlement.",
+      "example_values": "160296.36, 0.00",
+      "missing_value_behavior": "Required finite float in raw schema.",
+      "available_before_authorization": false,
+      "model_training_suitability": "EXCLUDED from pre-authorization models; preserved for retrospective EDA only.",
+      "leakage_risk": "CRITICAL: post-transaction outcome directly leaks settlement/fraud drain behavior."
+    },
+    {
+      "column_name": "nameDest",
+      "data_type": "string",
+      "business_meaning": "Recipient account ID ('C...' customer or 'M...' merchant).",
+      "example_values": "M1979787155, C38997010",
+      "missing_value_behavior": "Required non-empty identifier.",
+      "available_before_authorization": true,
+      "model_training_suitability": "Identifier/prefix ('M' vs 'C') only; use for graph edges & causal history.",
+      "leakage_risk": "High memorization/leakage risk if encoded directly."
+    },
+    {
+      "column_name": "oldbalanceDest",
+      "data_type": "float64",
+      "business_meaning": "Recipient balance before transaction (often 0.0 for 'M...' merchant accounts).",
+      "example_values": "0.00, 21182.00",
+      "missing_value_behavior": "Required finite non-negative float; 0.0 on 'M*' reflects unrecorded balances.",
+      "available_before_authorization": true,
+      "model_training_suitability": "Eligible with caution due to unrecorded merchant balances.",
+      "leakage_risk": "Low as pre-tx value, though merchant prefix must be considered."
+    },
+    {
+      "column_name": "newbalanceDest",
+      "data_type": "float64",
+      "business_meaning": "Recipient balance AFTER transaction settlement.",
+      "example_values": "0.00, 40392.41",
+      "missing_value_behavior": "Required finite float; unrecorded (0.0) for merchant destinations.",
+      "available_before_authorization": false,
+      "model_training_suitability": "EXCLUDED from pre-authorization models; preserved for retrospective EDA only.",
+      "leakage_risk": "CRITICAL: post-transaction state unavailable prior to authorization."
+    },
+    {
+      "column_name": "isFraud",
+      "data_type": "int8",
+      "business_meaning": "Target label indicating simulated fraudulent behavior (1) vs genuine (0).",
+      "example_values": "0, 1",
+      "missing_value_behavior": "Required binary integer (0 or 1).",
+      "available_before_authorization": false,
+      "model_training_suitability": "TARGET VARIABLE ONLY.",
+      "leakage_risk": "TOTAL LEAKAGE if included in features or unavailable label aggregates."
+    },
+    {
+      "column_name": "isFlaggedFraud",
+      "data_type": "int8",
+      "business_meaning": "Simulator legacy rule flag (attempts to mark TRANSFER > 200,000).",
+      "example_values": "0, 1",
+      "missing_value_behavior": "Required binary integer (0 or 1).",
+      "available_before_authorization": false,
+      "model_training_suitability": "EXCLUDED from model inputs; kept for baseline/EDA comparison only.",
+      "leakage_risk": "HIGH: legacy simulator policy flag causes shortcut learning."
+    }
+  ],
+  "preprocessing_summary": {
+    "rows_output": 261111,
+    "exact_duplicates_detected": 0,
+    "exact_duplicates_removed": 0,
+    "outliers_removed": 0,
+    "within_step_ordering_policy": "Stable mergesort on `step`; transactions sharing the same `step` do not assume sub-hourly causal precedence.",
+    "model_eligible_base_columns": [
+      "step",
+      "type",
+      "amount",
+      "oldbalanceOrg",
+      "oldbalanceDest"
+    ]
+  }
+}

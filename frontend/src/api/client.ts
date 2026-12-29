@@ -1,10 +1,30 @@
 import type {
   ApiErrorEnvelope,
   AuditLogEntry,
+  DatasetQualityResponse,
+  DatasetSplitsResponse,
+  DatasetStatusResponse,
+  DatasetSummaryResponse,
+  FeatureBenchmarksResponse,
+  FeatureGroupsResponse,
+  FeatureQualityResponse,
+  FeatureRegistryResponse,
+  FeatureStatusResponse,
+  FeatureSummaryResponse,
+  AblationResponse,
+  ModelBenchmarksResponse,
+  ModelComparisonResponse,
+  ModelEvaluationResponse,
+  ModelMetricsResponse,
+  ModelStatusResponse,
+  ModelVersionsResponse,
   PaginatedResponse,
+  ThresholdAnalysisResponse,
   ReadinessResponse,
   SystemInfoResponse,
+  TemporalAnalysisResponse,
   TokenResponse,
+  TransactionTypesResponse,
   UserCreateInput,
   UserProfile,
   UserUpdateInput,
@@ -298,6 +318,94 @@ class ApiClient {
       method: "PATCH",
       body: input,
     });
+  }
+
+  getDatasetStatus(signal?: AbortSignal): Promise<DatasetStatusResponse> {
+    return this.request<DatasetStatusResponse>(`${API_V1_PREFIX}/datasets/status`, { signal });
+  }
+
+  getDatasetSummary(signal?: AbortSignal): Promise<DatasetSummaryResponse> {
+    return this.request<DatasetSummaryResponse>(`${API_V1_PREFIX}/datasets/summary`, { signal });
+  }
+
+  getDatasetQuality(signal?: AbortSignal): Promise<DatasetQualityResponse> {
+    return this.request<DatasetQualityResponse>(`${API_V1_PREFIX}/datasets/quality`, { signal });
+  }
+
+  getDatasetTransactionTypes(signal?: AbortSignal): Promise<TransactionTypesResponse> {
+    return this.request<TransactionTypesResponse>(`${API_V1_PREFIX}/datasets/transaction-types`, {
+      signal,
+    });
+  }
+
+  getDatasetTemporalAnalysis(signal?: AbortSignal): Promise<TemporalAnalysisResponse> {
+    return this.request<TemporalAnalysisResponse>(`${API_V1_PREFIX}/datasets/temporal-analysis`, {
+      signal,
+    });
+  }
+
+  getDatasetSplits(signal?: AbortSignal): Promise<DatasetSplitsResponse> {
+    return this.request<DatasetSplitsResponse>(`${API_V1_PREFIX}/datasets/splits`, { signal });
+  }
+
+  getFeatureStatus(signal?: AbortSignal): Promise<FeatureStatusResponse> {
+    return this.request<FeatureStatusResponse>(`${API_V1_PREFIX}/features/status`, { signal });
+  }
+
+  getFeatureSummary(signal?: AbortSignal): Promise<FeatureSummaryResponse> {
+    return this.request<FeatureSummaryResponse>(`${API_V1_PREFIX}/features/summary`, { signal });
+  }
+
+  getFeatureRegistry(signal?: AbortSignal): Promise<FeatureRegistryResponse> {
+    return this.request<FeatureRegistryResponse>(`${API_V1_PREFIX}/features/registry`, { signal });
+  }
+
+  getFeatureGroups(signal?: AbortSignal): Promise<FeatureGroupsResponse> {
+    return this.request<FeatureGroupsResponse>(`${API_V1_PREFIX}/features/groups`, { signal });
+  }
+
+  getFeatureQuality(signal?: AbortSignal): Promise<FeatureQualityResponse> {
+    return this.request<FeatureQualityResponse>(`${API_V1_PREFIX}/features/quality`, { signal });
+  }
+
+  getFeatureBenchmarks(signal?: AbortSignal): Promise<FeatureBenchmarksResponse> {
+    return this.request<FeatureBenchmarksResponse>(`${API_V1_PREFIX}/features/benchmarks`, {
+      signal,
+    });
+  }
+
+  getModelStatus(signal?: AbortSignal): Promise<ModelStatusResponse> {
+    return this.request<ModelStatusResponse>(`${API_V1_PREFIX}/models/status`, { signal });
+  }
+
+  getModelVersions(signal?: AbortSignal): Promise<ModelVersionsResponse> {
+    return this.request<ModelVersionsResponse>(`${API_V1_PREFIX}/models/versions`, { signal });
+  }
+
+  getModelMetrics(signal?: AbortSignal): Promise<ModelMetricsResponse> {
+    return this.request<ModelMetricsResponse>(`${API_V1_PREFIX}/models/metrics`, { signal });
+  }
+
+  getModelComparison(signal?: AbortSignal): Promise<ModelComparisonResponse> {
+    return this.request<ModelComparisonResponse>(`${API_V1_PREFIX}/models/comparison`, { signal });
+  }
+
+  getModelEvaluation(signal?: AbortSignal): Promise<ModelEvaluationResponse> {
+    return this.request<ModelEvaluationResponse>(`${API_V1_PREFIX}/models/evaluation`, { signal });
+  }
+
+  getModelThresholdAnalysis(signal?: AbortSignal): Promise<ThresholdAnalysisResponse> {
+    return this.request<ThresholdAnalysisResponse>(`${API_V1_PREFIX}/models/threshold-analysis`, {
+      signal,
+    });
+  }
+
+  getModelAblation(signal?: AbortSignal): Promise<AblationResponse> {
+    return this.request<AblationResponse>(`${API_V1_PREFIX}/models/ablation`, { signal });
+  }
+
+  getModelBenchmarks(signal?: AbortSignal): Promise<ModelBenchmarksResponse> {
+    return this.request<ModelBenchmarksResponse>(`${API_V1_PREFIX}/models/benchmarks`, { signal });
   }
 }
 

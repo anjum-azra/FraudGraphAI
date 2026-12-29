@@ -22,9 +22,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
       - name: Lint backend (ruff)
-        run: ruff check backend/app backend/tests scripts
+        run: ruff check backend/app backend/tests ml scripts tests
       - name: Type-check backend (mypy)
-        run: mypy backend/app
+        run: mypy backend/app ml
       - name: Run backend tests (pytest)
         env:
           APP_ENV: test

@@ -1,0 +1,656 @@
+{
+  "overview": {
+    "dataset_label": "PaySim (lightweight - Train Split)",
+    "total_transactions": 182111,
+    "total_columns": 11,
+    "memory_usage_mb": 38.445,
+    "unique_orig_accounts": 182108,
+    "unique_dest_accounts": 87641,
+    "step_min": 1,
+    "step_max": 12,
+    "unique_steps": 12,
+    "missing_values_total": 0,
+    "duplicate_rows": 0,
+    "fraudulent_transactions": 141,
+    "genuine_transactions": 181970,
+    "overall_fraud_rate": 0.000774,
+    "overall_fraud_pct": 0.0774
+  },
+  "class_imbalance": {
+    "genuine_count": 181970,
+    "fraud_count": 141,
+    "fraud_to_genuine_ratio": "1:1290.6",
+    "fraud_prevalence_pct": 0.0774,
+    "genuine_pct": 99.9226,
+    "why_accuracy_is_misleading": "Predicting 'genuine' for every row achieves 99.9226% accuracy while catching 0% of fraudulent transactions."
+  },
+  "transaction_types": [
+    {
+      "type": "PAYMENT",
+      "transaction_count": 67724,
+      "share_of_transactions_pct": 37.1883,
+      "total_amount": 804233268.9,
+      "average_amount": 11875.16,
+      "median_amount": 9353.51,
+      "fraud_count": 0,
+      "within_type_fraud_rate_pct": 0.0,
+      "share_of_all_fraud_pct": 0.0,
+      "fraudulent_amount_sum": 0.0
+    },
+    {
+      "type": "CASH_OUT",
+      "transaction_count": 60040,
+      "share_of_transactions_pct": 32.9689,
+      "total_amount": 12185685980.79,
+      "average_amount": 202959.46,
+      "median_amount": 169932.3,
+      "fraud_count": 72,
+      "within_type_fraud_rate_pct": 0.1199,
+      "share_of_all_fraud_pct": 51.0638,
+      "fraudulent_amount_sum": 41353635.72
+    },
+    {
+      "type": "CASH_IN",
+      "transaction_count": 37506,
+      "share_of_transactions_pct": 20.5951,
+      "total_amount": 6761556926.31,
+      "average_amount": 180279.34,
+      "median_amount": 151565.93,
+      "fraud_count": 0,
+      "within_type_fraud_rate_pct": 0.0,
+      "share_of_all_fraud_pct": 0.0,
+      "fraudulent_amount_sum": 0.0
+    },
+    {
+      "type": "TRANSFER",
+      "transaction_count": 15244,
+      "share_of_transactions_pct": 8.3707,
+      "total_amount": 13105548957.72,
+      "average_amount": 859718.51,
+      "median_amount": 647047.94,
+      "fraud_count": 69,
+      "within_type_fraud_rate_pct": 0.4526,
+      "share_of_all_fraud_pct": 48.9362,
+      "fraudulent_amount_sum": 43979763.15
+    },
+    {
+      "type": "DEBIT",
+      "transaction_count": 1597,
+      "share_of_transactions_pct": 0.8769,
+      "total_amount": 14866842.9,
+      "average_amount": 9309.23,
+      "median_amount": 3428.95,
+      "fraud_count": 0,
+      "within_type_fraud_rate_pct": 0.0,
+      "share_of_all_fraud_pct": 0.0,
+      "fraudulent_amount_sum": 0.0
+    }
+  ],
+  "amount_analysis": {
+    "min": 0.32,
+    "max": 10000000.0,
+    "mean": 180504.7,
+    "median": 66214.98,
+    "std": 333243.98,
+    "quantiles": {
+      "p01": 415.34,
+      "p05": 2028.43,
+      "p25": 11731.91,
+      "p50": 66214.98,
+      "p75": 227467.65,
+      "p90": 418729.79,
+      "p95": 621164.2,
+      "p99": 1806095.52
+    },
+    "high_value_above_p99_count": 1822,
+    "fraud_amount_mean": 605201.41,
+    "fraud_amount_median": 43092.0,
+    "genuine_amount_mean": 180175.63,
+    "genuine_amount_median": 66224.79
+  },
+  "temporal_analysis": {
+    "note": "Simulated hourly steps (`step`), not actual calendar timestamps.",
+    "step_count": 12,
+    "peak_volume_step": {
+      "step": 9,
+      "tx_count": 37628,
+      "fraud_count": 19,
+      "fraud_rate_pct": 0.0505,
+      "total_amount": 7008379239.43
+    },
+    "peak_fraud_step": {
+      "step": 6,
+      "tx_count": 1660,
+      "fraud_count": 22,
+      "fraud_rate_pct": 1.3253,
+      "total_amount": 164310551.22
+    },
+    "unusual_volume_spike_steps": [],
+    "series": [
+      {
+        "step": 1,
+        "tx_count": 2708,
+        "fraud_count": 16,
+        "fraud_rate_pct": 0.5908,
+        "total_amount": 285429181.15
+      },
+      {
+        "step": 2,
+        "tx_count": 1014,
+        "fraud_count": 8,
+        "fraud_rate_pct": 0.789,
+        "total_amount": 85921604.02
+      },
+      {
+        "step": 3,
+        "tx_count": 552,
+        "fraud_count": 4,
+        "fraud_rate_pct": 0.7246,
+        "total_amount": 43293884.42
+      },
+      {
+        "step": 4,
+        "tx_count": 565,
+        "fraud_count": 10,
+        "fraud_rate_pct": 1.7699,
+        "total_amount": 72910028.57
+      },
+      {
+        "step": 5,
+        "tx_count": 665,
+        "fraud_count": 6,
+        "fraud_rate_pct": 0.9023,
+        "total_amount": 45548089.75
+      },
+      {
+        "step": 6,
+        "tx_count": 1660,
+        "fraud_count": 22,
+        "fraud_rate_pct": 1.3253,
+        "total_amount": 164310551.22
+      },
+      {
+        "step": 7,
+        "tx_count": 6837,
+        "fraud_count": 12,
+        "fraud_rate_pct": 0.1755,
+        "total_amount": 832930814.24
+      },
+      {
+        "step": 8,
+        "tx_count": 21097,
+        "fraud_count": 12,
+        "fraud_rate_pct": 0.0569,
+        "total_amount": 3439602407.35
+      },
+      {
+        "step": 9,
+        "tx_count": 37628,
+        "fraud_count": 19,
+        "fraud_rate_pct": 0.0505,
+        "total_amount": 7008379239.43
+      },
+      {
+        "step": 10,
+        "tx_count": 35991,
+        "fraud_count": 11,
+        "fraud_rate_pct": 0.0306,
+        "total_amount": 7124214893.71
+      },
+      {
+        "step": 11,
+        "tx_count": 37241,
+        "fraud_count": 7,
+        "fraud_rate_pct": 0.0188,
+        "total_amount": 7015066478.01
+      },
+      {
+        "step": 12,
+        "tx_count": 36153,
+        "fraud_count": 14,
+        "fraud_rate_pct": 0.0387,
+        "total_amount": 6754284804.75
+      }
+    ]
+  },
+  "account_behavior": {
+    "retrospective_eda_only": true,
+    "warning": "Fraud-associated account counts are retrospective EDA only and must NOT be reused as future model features.",
+    "max_outgoing_per_account": 2,
+    "mean_outgoing_per_account": 1.0,
+    "max_incoming_per_account": 81,
+    "mean_incoming_per_account": 2.078,
+    "max_unique_dest_per_orig": 2,
+    "max_unique_orig_per_dest": 81,
+    "repeated_orig_dest_pairs": 0,
+    "top_originating_accounts": [
+      {
+        "account": "C260230637",
+        "tx_count": 2
+      },
+      {
+        "account": "C44568807",
+        "tx_count": 2
+      },
+      {
+        "account": "C1709295811",
+        "tx_count": 2
+      },
+      {
+        "account": "C1000012640",
+        "tx_count": 1
+      },
+      {
+        "account": "C362270753",
+        "tx_count": 1
+      }
+    ],
+    "top_destination_accounts": [
+      {
+        "account": "C985934102",
+        "tx_count": 81
+      },
+      {
+        "account": "C1286084959",
+        "tx_count": 80
+      },
+      {
+        "account": "C248609774",
+        "tx_count": 75
+      },
+      {
+        "account": "C2083562754",
+        "tx_count": 74
+      },
+      {
+        "account": "C1590550415",
+        "tx_count": 74
+      }
+    ],
+    "retrospective_fraud_orig_accounts": 141,
+    "retrospective_fraud_dest_accounts": 140
+  },
+  "balance_analysis": {
+    "pre_tx_orig_zero_count": 58458,
+    "pre_tx_dest_zero_count": 80065,
+    "post_tx_orig_zero_count": 97347,
+    "post_tx_dest_zero_count": 79466,
+    "merchant_dest_count": 67724,
+    "pre_auth_model_rule": "newbalanceOrig and newbalanceDest are post-transaction outcomes and are EXCLUDED from future pre-authorization models."
+  },
+  "statistical_analysis": {
+    "descriptive_statistics": {
+      "step": {
+        "count": 182111.0,
+        "mean": 9.7777,
+        "std": 2.0038,
+        "min": 1.0,
+        "p25": 9.0,
+        "median": 10.0,
+        "p75": 11.0,
+        "p95": 12.0,
+        "p99": 12.0,
+        "max": 12.0
+      },
+      "amount": {
+        "count": 182111.0,
+        "mean": 180504.703,
+        "std": 333243.9756,
+        "min": 0.32,
+        "p25": 11731.91,
+        "median": 66214.98,
+        "p75": 227467.65,
+        "p95": 621164.195,
+        "p99": 1806095.524,
+        "max": 10000000.0
+      },
+      "oldbalanceOrg": {
+        "count": 182111.0,
+        "mean": 887999.3619,
+        "std": 2801240.3254,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 19765.0,
+        "p75": 193681.615,
+        "p95": 6064772.96,
+        "p99": 14542057.403,
+        "max": 38939424.03
+      },
+      "newbalanceOrig": {
+        "count": 182111.0,
+        "mean": 905374.6415,
+        "std": 2838363.4496,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 227627.555,
+        "p95": 6201141.965,
+        "p99": 14717508.876,
+        "max": 38946233.02
+      },
+      "oldbalanceDest": {
+        "count": 182111.0,
+        "mean": 930527.8291,
+        "std": 2375308.9423,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 43996.48,
+        "p75": 736798.135,
+        "p95": 4677012.765,
+        "p99": 12411629.662,
+        "max": 39039582.05
+      },
+      "newbalanceDest": {
+        "count": 182111.0,
+        "mean": 1190447.9419,
+        "std": 2674527.9874,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 119881.66,
+        "p75": 1173419.175,
+        "p95": 5823785.07,
+        "p99": 13967310.03,
+        "max": 39042481.25
+      },
+      "isFraud": {
+        "count": 182111.0,
+        "mean": 0.0008,
+        "std": 0.0278,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 1.0
+      },
+      "isFlaggedFraud": {
+        "count": 182111.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      }
+    },
+    "correlations": {
+      "pearson": {
+        "step": {
+          "step": 1.0,
+          "amount": 0.054,
+          "oldbalanceOrg": -0.0048,
+          "newbalanceOrig": -0.0043,
+          "oldbalanceDest": 0.0218,
+          "newbalanceDest": 0.0082,
+          "isFraud": -0.042,
+          "isFlaggedFraud": 0.0
+        },
+        "amount": {
+          "step": 0.054,
+          "amount": 1.0,
+          "oldbalanceOrg": -0.0197,
+          "newbalanceOrig": -0.0242,
+          "oldbalanceDest": 0.2243,
+          "newbalanceDest": 0.3494,
+          "isFraud": 0.0355,
+          "isFlaggedFraud": 0.0
+        },
+        "oldbalanceOrg": {
+          "step": -0.0048,
+          "amount": -0.0197,
+          "oldbalanceOrg": 1.0,
+          "newbalanceOrig": 0.999,
+          "oldbalanceDest": 0.0976,
+          "newbalanceDest": 0.0665,
+          "isFraud": -0.0029,
+          "isFlaggedFraud": 0.0
+        },
+        "newbalanceOrig": {
+          "step": -0.0043,
+          "amount": -0.0242,
+          "oldbalanceOrg": 0.999,
+          "newbalanceOrig": 1.0,
+          "oldbalanceDest": 0.0992,
+          "newbalanceDest": 0.0655,
+          "isFraud": -0.0086,
+          "isFlaggedFraud": 0.0
+        },
+        "oldbalanceDest": {
+          "step": 0.0218,
+          "amount": 0.2243,
+          "oldbalanceOrg": 0.0976,
+          "newbalanceOrig": 0.0992,
+          "oldbalanceDest": 1.0,
+          "newbalanceDest": 0.9498,
+          "isFraud": -0.0083,
+          "isFlaggedFraud": 0.0
+        },
+        "newbalanceDest": {
+          "step": 0.0082,
+          "amount": 0.3494,
+          "oldbalanceOrg": 0.0665,
+          "newbalanceOrig": 0.0655,
+          "oldbalanceDest": 0.9498,
+          "newbalanceDest": 1.0,
+          "isFraud": -0.0054,
+          "isFlaggedFraud": 0.0
+        },
+        "isFraud": {
+          "step": -0.042,
+          "amount": 0.0355,
+          "oldbalanceOrg": -0.0029,
+          "newbalanceOrig": -0.0086,
+          "oldbalanceDest": -0.0083,
+          "newbalanceDest": -0.0054,
+          "isFraud": 1.0,
+          "isFlaggedFraud": 0.0
+        },
+        "isFlaggedFraud": {
+          "step": 0.0,
+          "amount": 0.0,
+          "oldbalanceOrg": 0.0,
+          "newbalanceOrig": 0.0,
+          "oldbalanceDest": 0.0,
+          "newbalanceDest": 0.0,
+          "isFraud": 0.0,
+          "isFlaggedFraud": 0.0
+        }
+      },
+      "spearman": {
+        "step": {
+          "step": 1.0,
+          "amount": 0.1159,
+          "oldbalanceOrg": -0.0222,
+          "newbalanceOrig": -0.0333,
+          "oldbalanceDest": 0.0828,
+          "newbalanceDest": 0.0888,
+          "isFraud": -0.0265,
+          "isFlaggedFraud": 0.0
+        },
+        "amount": {
+          "step": 0.1159,
+          "amount": 1.0,
+          "oldbalanceOrg": 0.0185,
+          "newbalanceOrig": -0.1095,
+          "oldbalanceDest": 0.6343,
+          "newbalanceDest": 0.6941,
+          "isFraud": 0.0033,
+          "isFlaggedFraud": 0.0
+        },
+        "oldbalanceOrg": {
+          "step": -0.0222,
+          "amount": 0.0185,
+          "oldbalanceOrg": 1.0,
+          "newbalanceOrig": 0.8351,
+          "oldbalanceDest": 0.0002,
+          "newbalanceDest": -0.0345,
+          "isFraud": 0.0099,
+          "isFlaggedFraud": 0.0
+        },
+        "newbalanceOrig": {
+          "step": -0.0333,
+          "amount": -0.1095,
+          "oldbalanceOrg": 0.8351,
+          "newbalanceOrig": 1.0,
+          "oldbalanceDest": 0.0135,
+          "newbalanceDest": -0.1192,
+          "isFraud": -0.0235,
+          "isFlaggedFraud": 0.0
+        },
+        "oldbalanceDest": {
+          "step": 0.0828,
+          "amount": 0.6343,
+          "oldbalanceOrg": 0.0002,
+          "newbalanceOrig": 0.0135,
+          "oldbalanceDest": 1.0,
+          "newbalanceDest": 0.8859,
+          "isFraud": -0.0154,
+          "isFlaggedFraud": 0.0
+        },
+        "newbalanceDest": {
+          "step": 0.0888,
+          "amount": 0.6941,
+          "oldbalanceOrg": -0.0345,
+          "newbalanceOrig": -0.1192,
+          "oldbalanceDest": 0.8859,
+          "newbalanceDest": 1.0,
+          "isFraud": -0.0073,
+          "isFlaggedFraud": 0.0
+        },
+        "isFraud": {
+          "step": -0.0265,
+          "amount": 0.0033,
+          "oldbalanceOrg": 0.0099,
+          "newbalanceOrig": -0.0235,
+          "oldbalanceDest": -0.0154,
+          "newbalanceDest": -0.0073,
+          "isFraud": 1.0,
+          "isFlaggedFraud": 0.0
+        },
+        "isFlaggedFraud": {
+          "step": 0.0,
+          "amount": 0.0,
+          "oldbalanceOrg": 0.0,
+          "newbalanceOrig": 0.0,
+          "oldbalanceDest": 0.0,
+          "newbalanceDest": 0.0,
+          "isFraud": 0.0,
+          "isFlaggedFraud": 0.0
+        }
+      }
+    },
+    "distribution_tests": {
+      "available": true,
+      "comparisons": {
+        "amount": {
+          "fraud_median": 43092.0,
+          "genuine_median": 66224.79,
+          "fraud_mean": 605201.4104,
+          "genuine_mean": 180175.6255,
+          "mann_whitney_u": 13717931.0,
+          "p_value": 0.15423212731267688,
+          "rank_biserial_effect_size": -0.0693,
+          "cohens_d_log1p": 0.1368
+        },
+        "oldbalanceOrg": {
+          "fraud_median": 29707.86,
+          "genuine_median": 19744.5,
+          "fraud_mean": 598007.37,
+          "genuine_mean": 888224.0631,
+          "mann_whitney_u": 15409263.5,
+          "p_value": 2.6071104958078136e-05,
+          "rank_biserial_effect_size": -0.2011,
+          "cohens_d_log1p": 0.464
+        },
+        "oldbalanceDest": {
+          "fraud_median": 0.0,
+          "genuine_median": 44471.54,
+          "fraud_mean": 220293.2876,
+          "genuine_mean": 931078.1565,
+          "mann_whitney_u": 8898190.5,
+          "p_value": 4.5441290429575606e-11,
+          "rank_biserial_effect_size": 0.3064,
+          "cohens_d_log1p": -0.4955
+        }
+      },
+      "assumptions_and_limitations": [
+        "Mann-Whitney U tests distributional shift without assuming normality.",
+        "In large datasets, tiny differences yield near-zero p-values; inspect effect sizes (rank-biserial and Cohen's d) for practical significance.",
+        "Statistical correlation or distributional difference does not establish causal fraud mechanisms."
+      ]
+    }
+  },
+  "splits": {
+    "dataset_version": "paysim-lightweight",
+    "source_sha256": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
+    "created_at_utc": "2026-12-28T09:01:43.032829+00:00",
+    "split_config": {
+      "method": "chronological_complete_step_groups",
+      "target_ratios": {
+        "train": 0.7,
+        "val": 0.15,
+        "test": 0.15
+      },
+      "step_column": "step",
+      "target_column": "isFraud",
+      "natural_imbalance_preserved": true
+    },
+    "time_boundaries": {
+      "train_steps": [
+        1,
+        12
+      ],
+      "val_steps": [
+        13,
+        13
+      ],
+      "test_steps": [
+        14,
+        14
+      ]
+    },
+    "partitions": {
+      "train": {
+        "name": "train",
+        "row_count": 182111,
+        "row_share": 0.6974,
+        "step_min": 1,
+        "step_max": 12,
+        "unique_steps": 12,
+        "fraud_count": 141,
+        "genuine_count": 181970,
+        "fraud_rate": 0.000774,
+        "output_path": "data\\processed\\train.parquet"
+      },
+      "val": {
+        "name": "val",
+        "row_count": 37515,
+        "row_share": 0.1437,
+        "step_min": 13,
+        "step_max": 13,
+        "unique_steps": 1,
+        "fraud_count": 14,
+        "genuine_count": 37501,
+        "fraud_rate": 0.000373,
+        "output_path": "data\\processed\\val.parquet"
+      },
+      "test": {
+        "name": "test",
+        "row_count": 41485,
+        "row_share": 0.1589,
+        "step_min": 14,
+        "step_max": 14,
+        "unique_steps": 1,
+        "fraud_count": 12,
+        "genuine_count": 41473,
+        "fraud_rate": 0.000289,
+        "output_path": "data\\processed\\test.parquet"
+      }
+    },
+    "warnings": []
+  }
+}

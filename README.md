@@ -2,7 +2,7 @@
 
 **Explainable Graph-Based Financial Fraud Detection and Risk Intelligence Platform**
 
-> **Current Implementation Status:** Module 1 (Project Foundation and Core Infrastructure) implemented. Modules 2–10 (Dataset Ingestion, Feature Engineering, Graph Engine, ML Models, SHAP Explainability, MLOps, and Full Investigation Pages) are scheduled in sequential modules per [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
+> **Current Implementation Status:** Modules 1–4 implemented and verified on real PaySim (`lightweight` profile: `261,111` rows, `113` causal features, `9` trained candidate runs across `5` model families, `selected_model_v1` frozen & verified). Modules 5–10 remain scheduled per [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
 
 > **Governance Disclaimer:** FraudGraph AI processes only public/synthetic datasets and produces **risk indicators for investigative triage—never proof of criminal activity**. Consequential decisions require human investigator review.
 
@@ -97,13 +97,71 @@ cd frontend && cp .env.example .env && npm ci && npm run dev
 
 ---
 
-## Automated Testing & Quality Checks
+## Module 2 — PaySim Dataset Preparation & EDA (Windows PowerShell)
 
-### Backend (PowerShell)
+1. Download **PaySim** from Kaggle (`https://www.kaggle.com/datasets/ealaxi/paysim1`) or configure `%USERPROFILE%\.kaggle\kaggle.json` and run:
 
 ```powershell
-.\.venv\Scripts\python.exe -m ruff check backend/app backend/tests scripts
-.\.venv\Scripts\python.exe -m mypy backend/app
+.\.venv\Scripts\python.exe scripts/download_dataset.py
+```
+
+Expected file location: `data/raw/PS_20174392719_1491204439457_log.csv`
+
+2. Execute the complete reproducible Module 2 pipeline (ingestion, validation, preprocessing, 70/15/15 chronological splitting, EDA, graph exploration, and 15 visualizations):
+
+```powershell
+# Lightweight profile (contiguous earliest time-step groups, suitable for low-resource laptops)
+.\.venv\Scripts\python.exe scripts/run_module2_pipeline.py --profile lightweight
+
+# Or Full dataset profile (chunked Parquet streaming)
+.\.venv\Scripts\python.exe scripts/run_module2_pipeline.py --profile full
+```
+
+Individual step scripts are also available:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/prepare_dataset.py --profile lightweight
+.\.venv\Scripts\python.exe scripts/run_eda.py --profile lightweight
+```
+
+---
+
+## Module 3 — Feature Engineering & Validation (Windows PowerShell)
+
+```powershell
+# Generate 113 point-in-time features, fitted sklearn preprocessing, registry, quality report & benchmarks
+.\.venv\Scripts\python.exe scripts/generate_features.py --profile lightweight
+
+# Verify schema consistency, excluded leakage columns, and zero NaN/Inf
+.\.venv\Scripts\python.exe scripts/validate_features.py
+
+# Benchmark single-transaction sequential replay latency
+.\.venv\Scripts\python.exe scripts/benchmark_features.py --sample-rows 5000
+```
+
+### Module 4 — Supervised ML Training & Evaluation (PowerShell)
+
+```powershell
+# Train Dummy, Logistic Regression, Random Forest, XGBoost, LightGBM + ablations/calibration/threshold
+.\.venv\Scripts\python.exe scripts/train_models.py
+
+# Re-verify held-out test metrics from frozen artifact (artifacts/models/selected_model_v1)
+.\.venv\Scripts\python.exe scripts/evaluate_models.py
+
+# Score one validation feature row or one raw sample transaction
+.\.venv\Scripts\python.exe scripts/predict_transaction.py --row-index 0
+.\.venv\Scripts\python.exe scripts/predict_transaction.py --raw-sample
+```
+
+---
+
+## Automated Testing & Quality Checks
+
+### Backend & Data Pipeline (PowerShell)
+
+```powershell
+.\.venv\Scripts\python.exe -m ruff check backend/app backend/tests ml scripts tests
+.\.venv\Scripts\python.exe -m mypy backend/app ml
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 

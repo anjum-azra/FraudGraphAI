@@ -1,0 +1,60 @@
+# FraudGraph AI — Module 3 Feature Engineering Configuration
+
+version: "v1"
+random_seed: 42
+
+paths:
+  split_manifest: "data/metadata/split_manifest.json"
+  dataset_metadata: "data/metadata/dataset_metadata.json"
+  features_output_dir: "data/processed/features/v1"
+  preprocessing_dir: "artifacts/preprocessing"
+  reports_dir: "reports/features"
+  figures_dir: "reports/features/figures"
+
+windows:
+  rolling_hours: [1, 6, 24, 72]
+  max_window_hours: 72
+
+behavioral:
+  min_history_for_zscore: 3
+  epsilon: 1.0e-6
+
+preprocessing:
+  scale_numeric: true
+  unknown_category_policy: "ignore"
+  imputer_strategy: "median"
+
+exclusions:
+  target_column: "isFraud"
+  identifier_columns:
+    - "nameOrig"
+    - "nameDest"
+  post_transaction_columns:
+    - "newbalanceOrig"
+    - "newbalanceDest"
+  legacy_flag_columns:
+    - "isFlaggedFraud"
+
+ablation_groups:
+  A_transaction_baseline:
+    description: "Eligible pre-transaction amount, type encoding, and pre-transaction balances"
+    includes: ["transaction", "amount", "categorical"]
+  B_transaction_and_temporal:
+    description: "Group A plus simulated cyclical and elapsed temporal features"
+    includes: ["transaction", "amount", "categorical", "temporal"]
+  C_behavioral_enhanced:
+    description: "Group B plus causal historical account, rolling-window, velocity, and deviation features"
+    includes: ["transaction", "amount", "categorical", "temporal", "account", "rolling", "velocity", "behavioral"]
+  D_relationship_enhanced:
+    description: "Group C plus lightweight causal counterparty relationship features"
+    includes: ["transaction", "amount", "categorical", "temporal", "account", "rolling", "velocity", "behavioral", "relationship"]
+  E_graph_enhanced_reserved:
+    description: "Reserved for Module 6 advanced graph intelligence features (PageRank, communities, cycles)"
+    includes: ["reserved_module_6"]
+  no_balance_ablation:
+    description: "Excludes pre-transaction balance columns and balance-ratio derivations for simulator robustness"
+    exclude_categories: ["balance_derived"]
+    exclude_features: ["origin_balance_before", "destination_balance_before", "origin_zero_balance_flag", "destination_zero_balance_flag"]
+  no_absolute_time_ablation:
+    description: "Excludes absolute simulated_step and elapsed_simulation_hours to prevent simulator-time memorization"
+    exclude_features: ["simulated_step", "elapsed_simulation_hours", "simulated_day_index"]

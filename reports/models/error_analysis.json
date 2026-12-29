@@ -1,0 +1,212 @@
+{
+  "validation": {
+    "split": "validation",
+    "threshold": 0.34,
+    "total_rows": 37515,
+    "tp_count": 12,
+    "fp_count": 1,
+    "fn_count": 2,
+    "fp_mean_prob": 0.6381,
+    "fn_mean_prob": 0.0,
+    "by_transaction_type": [
+      {
+        "type": "CASH_IN",
+        "total": 8131,
+        "actual_fraud": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "type": "CASH_OUT",
+        "total": 13892,
+        "actual_fraud": 7,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1
+      },
+      {
+        "type": "DEBIT",
+        "total": 217,
+        "actual_fraud": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "type": "PAYMENT",
+        "total": 12075,
+        "actual_fraud": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "type": "TRANSFER",
+        "total": 3200,
+        "actual_fraud": 7,
+        "tp": 6,
+        "fp": 1,
+        "fn": 1
+      }
+    ],
+    "by_amount_bucket": [
+      {
+        "bucket": "<=10k",
+        "total": 6583,
+        "actual_fraud": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "bucket": "10k-100k",
+        "total": 12755,
+        "actual_fraud": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "bucket": "100k-500k",
+        "total": 15472,
+        "actual_fraud": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2
+      },
+      {
+        "bucket": ">500k",
+        "total": 2705,
+        "actual_fraud": 8,
+        "tp": 8,
+        "fp": 1,
+        "fn": 0
+      }
+    ],
+    "cold_start_breakdown": {
+      "destination_cold_start_fp": 1,
+      "destination_cold_start_fn": 0,
+      "destination_warm_start_fp": 0,
+      "destination_warm_start_fn": 2
+    },
+    "by_step": [
+      {
+        "step": 13,
+        "total": 37515,
+        "actual_fraud": 14,
+        "fp": 1,
+        "fn": 2
+      }
+    ],
+    "limitations": [
+      "PaySim is a simulated mobile-money dataset; error patterns do not automatically transfer to live banking traffic.",
+      "Val and test splits in lightweight profile each cover 1 simulated hour step (step 13 and step 14)."
+    ]
+  },
+  "test": {
+    "split": "test",
+    "threshold": 0.34,
+    "total_rows": 41485,
+    "tp_count": 12,
+    "fp_count": 1,
+    "fn_count": 0,
+    "fp_mean_prob": 0.5,
+    "fn_mean_prob": 0.0,
+    "by_transaction_type": [
+      {
+        "type": "CASH_IN",
+        "total": 9140,
+        "actual_fraud": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "type": "CASH_OUT",
+        "total": 15984,
+        "actual_fraud": 6,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "type": "DEBIT",
+        "total": 190,
+        "actual_fraud": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "type": "PAYMENT",
+        "total": 12758,
+        "actual_fraud": 0,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      {
+        "type": "TRANSFER",
+        "total": 3413,
+        "actual_fraud": 6,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0
+      }
+    ],
+    "by_amount_bucket": [
+      {
+        "bucket": "<=10k",
+        "total": 8273,
+        "actual_fraud": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "bucket": "10k-100k",
+        "total": 13101,
+        "actual_fraud": 2,
+        "tp": 2,
+        "fp": 1,
+        "fn": 0
+      },
+      {
+        "bucket": "100k-500k",
+        "total": 17628,
+        "actual_fraud": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      {
+        "bucket": ">500k",
+        "total": 2483,
+        "actual_fraud": 8,
+        "tp": 8,
+        "fp": 0,
+        "fn": 0
+      }
+    ],
+    "cold_start_breakdown": {
+      "destination_cold_start_fp": 1,
+      "destination_cold_start_fn": 0,
+      "destination_warm_start_fp": 0,
+      "destination_warm_start_fn": 0
+    },
+    "by_step": [
+      {
+        "step": 14,
+        "total": 41485,
+        "actual_fraud": 12,
+        "fp": 1,
+        "fn": 0
+      }
+    ],
+    "limitations": [
+      "PaySim is a simulated mobile-money dataset; error patterns do not automatically transfer to live banking traffic.",
+      "Val and test splits in lightweight profile each cover 1 simulated hour step (step 13 and step 14)."
+    ]
+  }
+}

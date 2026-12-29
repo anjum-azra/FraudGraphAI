@@ -1,0 +1,110 @@
+{
+  "pipeline": "module_2_dataset_prep_and_eda",
+  "executed_at_utc": "2026-12-28T09:02:21.201755+00:00",
+  "duration_seconds": 59.378,
+  "python_version": "3.12.1",
+  "dependency_versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.5.5",
+    "pyarrow": "20.0.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "networkx": "3.7"
+  },
+  "dataset_checksum_sha256": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
+  "profile": "lightweight",
+  "sampling_method": "contiguous_earliest_time_step_groups",
+  "config": {
+    "dataset": {
+      "name": "paysim",
+      "display_name": "PaySim Synthetic Mobile Money Transactions",
+      "source_url": "https://www.kaggle.com/datasets/ealaxi/paysim1",
+      "kaggle_slug": "ealaxi/paysim1",
+      "expected_filename": "PS_20174392719_1491204439457_log.csv",
+      "is_synthetic": true,
+      "disclosure": "PaySim contains simulated mobile money transactions, not actual private banking records."
+    },
+    "paths": {
+      "raw_dir": "data/raw",
+      "interim_dir": "data/interim",
+      "processed_dir": "data/processed",
+      "metadata_dir": "data/metadata",
+      "reports_dir": "reports",
+      "figures_dir": "reports/figures",
+      "data_quality_dir": "reports/data_quality",
+      "eda_dir": "reports/eda"
+    },
+    "profiles": {
+      "lightweight": {
+        "description": "Contiguous earliest time-step groups suitable for low-resource Windows laptops",
+        "chunk_size": 100000,
+        "max_rows": 250000,
+        "min_steps": 24,
+        "graph_max_edges": 25000,
+        "graph_max_steps": 24
+      },
+      "full": {
+        "description": "Complete PaySim dataset processed via streaming chunks to Parquet",
+        "chunk_size": 250000,
+        "max_rows": null,
+        "min_steps": null,
+        "graph_max_edges": 50000,
+        "graph_max_steps": 48
+      }
+    },
+    "splitting": {
+      "train_ratio": 0.7,
+      "val_ratio": 0.15,
+      "test_ratio": 0.15,
+      "step_column": "step",
+      "target_column": "isFraud",
+      "min_fraud_per_split": 1
+    },
+    "validation": {
+      "expected_types": [
+        "CASH_IN",
+        "CASH_OUT",
+        "DEBIT",
+        "PAYMENT",
+        "TRANSFER"
+      ],
+      "min_step": 1,
+      "allow_negative_amounts": false,
+      "allow_negative_balances": false,
+      "balance_inconsistency_tolerance": 0.01
+    },
+    "reproducibility": {
+      "random_seed": 42
+    }
+  },
+  "outputs": {
+    "interim_parquet": "data\\interim\\paysim_lightweight.parquet",
+    "processed_parquet": "data\\processed\\paysim_processed.parquet",
+    "dataset_metadata": "data\\metadata\\dataset_metadata.json",
+    "feature_manifest": "data\\metadata\\feature_manifest.json",
+    "split_manifest": "data\\metadata\\split_manifest.json",
+    "quality_report_json": "reports\\data_quality\\quality_report.json",
+    "quality_report_md": "reports\\data_quality\\quality_report.md",
+    "eda_summary_json": "reports\\eda\\eda_summary.json",
+    "train_eda_summary_json": "reports\\eda\\train_partition\\train_eda_summary.json",
+    "graph_exploration_json": "reports\\eda\\graph_exploration.json",
+    "figures": [
+      "reports\\figures\\01_class_distribution.png",
+      "reports\\figures\\02_class_distribution_log.png",
+      "reports\\figures\\03_transaction_type_distribution.png",
+      "reports\\figures\\04_fraud_rate_by_type.png",
+      "reports\\figures\\05_transaction_amount_distribution.png",
+      "reports\\figures\\06_fraud_vs_genuine_amount.png",
+      "reports\\figures\\07_volume_over_time.png",
+      "reports\\figures\\08_fraud_rate_over_time.png",
+      "reports\\figures\\09_account_frequency_distribution.png",
+      "reports\\figures\\10_incoming_outgoing_activity.png",
+      "reports\\figures\\11_numeric_correlation_heatmap.png",
+      "reports\\figures\\12_balance_distribution_comparison.png",
+      "reports\\figures\\13_chronological_splits.png",
+      "reports\\figures\\14_account_network_sample.png",
+      "reports\\figures\\15_graph_degree_distribution.png"
+    ]
+  }
+}

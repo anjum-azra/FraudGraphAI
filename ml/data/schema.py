@@ -55,8 +55,8 @@ PAYSIM_NUMERIC_COLUMNS: tuple[str, ...] = (
     "isFlaggedFraud",
 )
 
-# Strictly pre-authorization columns safe for downstream tabular feature construction
-# (account IDs are preserved for historical aggregation & graph construction only, never raw numerical features).
+# Strictly pre-authorization columns safe for downstream tabular feature construction.
+# Account IDs are preserved for historical aggregation and graph edges only.
 MODEL_ELIGIBLE_BASE_COLUMNS: tuple[str, ...] = (
     "step",
     "type",
@@ -128,17 +128,23 @@ DATA_DICTIONARY: tuple[DataDictionaryEntry, ...] = (
     DataDictionaryEntry(
         column_name="step",
         data_type="int32",
-        business_meaning="Simulated time unit representing ~1 hour of elapsed simulation time (1..743).",
+        business_meaning="Simulated time unit (~1 hour of simulation time, 1..743).",
         example_values="1, 24, 350, 743",
         missing_value_behavior="Required non-null positive integer; cannot be inferred if missing.",
         available_before_authorization=True,
-        model_training_suitability="Eligible for temporal ordering, chronological splitting, and cyclical/window features.",
-        leakage_risk="Low if splits are strictly chronological; high if randomly shuffled across time.",
+        model_training_suitability=(
+            "Eligible for temporal ordering, chronological splitting, and window features."
+        ),
+        leakage_risk=(
+            "Low if splits are strictly chronological; high if randomly shuffled across time."
+        ),
     ),
     DataDictionaryEntry(
         column_name="type",
         data_type="string / categorical",
-        business_meaning="Transaction channel/operation: CASH_IN, CASH_OUT, DEBIT, PAYMENT, or TRANSFER.",
+        business_meaning=(
+            "Transaction channel: CASH_IN, CASH_OUT, DEBIT, PAYMENT, or TRANSFER."
+        ),
         example_values="PAYMENT, TRANSFER, CASH_OUT",
         missing_value_behavior="Required non-null category from the 5 approved PaySim types.",
         available_before_authorization=True,
@@ -152,8 +158,12 @@ DATA_DICTIONARY: tuple[DataDictionaryEntry, ...] = (
         example_values="181.00, 9839.64, 186100.00",
         missing_value_behavior="Required non-null, finite, non-negative float.",
         available_before_authorization=True,
-        model_training_suitability="Eligible primary numeric feature and basis for log/rolling aggregations.",
-        leakage_risk="None at tx level; historical aggregations must strictly exclude current/future steps.",
+        model_training_suitability=(
+            "Eligible primary numeric feature and basis for log/rolling aggregations."
+        ),
+        leakage_risk=(
+            "None at tx level; historical aggregations must exclude current/future steps."
+        ),
     ),
     DataDictionaryEntry(
         column_name="nameOrig",
@@ -162,7 +172,9 @@ DATA_DICTIONARY: tuple[DataDictionaryEntry, ...] = (
         example_values="C1231006815, C1666544295",
         missing_value_behavior="Required non-empty identifier.",
         available_before_authorization=True,
-        model_training_suitability="Identifier only; use for point-in-time behavioral/graph grouping, NOT as a direct feature.",
+        model_training_suitability=(
+            "Identifier only; use for point-in-time behavioral/graph grouping, NOT raw features."
+        ),
         leakage_risk="High overfitting/memorization risk if one-hot or target-encoded naively.",
     ),
     DataDictionaryEntry(
@@ -170,9 +182,13 @@ DATA_DICTIONARY: tuple[DataDictionaryEntry, ...] = (
         data_type="float64",
         business_meaning="Originator balance immediately prior to the transaction.",
         example_values="170136.00, 0.00",
-        missing_value_behavior="Required finite non-negative float; 0.0 can represent true zero or simulator unrecorded balance.",
+        missing_value_behavior=(
+            "Required finite non-negative float; 0.0 can reflect zero or unrecorded balance."
+        ),
         available_before_authorization=True,
-        model_training_suitability="Eligible pre-transaction balance feature (with zero-balance indicator caveats).",
+        model_training_suitability=(
+            "Eligible pre-transaction balance feature (with zero-balance caveats)."
+        ),
         leakage_risk="Low when used as pre-tx state; watch simulator zeroing correlations.",
     ),
     DataDictionaryEntry(
@@ -182,8 +198,12 @@ DATA_DICTIONARY: tuple[DataDictionaryEntry, ...] = (
         example_values="160296.36, 0.00",
         missing_value_behavior="Required finite float in raw schema.",
         available_before_authorization=False,
-        model_training_suitability="EXCLUDED from pre-authorization models; preserved for retrospective EDA only.",
-        leakage_risk="CRITICAL: post-transaction outcome directly leaks settlement/fraud drain behavior.",
+        model_training_suitability=(
+            "EXCLUDED from pre-authorization models; preserved for retrospective EDA only."
+        ),
+        leakage_risk=(
+            "CRITICAL: post-transaction outcome directly leaks settlement/fraud drain behavior."
+        ),
     ),
     DataDictionaryEntry(
         column_name="nameDest",
@@ -192,15 +212,21 @@ DATA_DICTIONARY: tuple[DataDictionaryEntry, ...] = (
         example_values="M1979787155, C38997010",
         missing_value_behavior="Required non-empty identifier.",
         available_before_authorization=True,
-        model_training_suitability="Identifier/prefix ('M' vs 'C') only; use for graph edges & causal history, NOT raw ID encoding.",
+        model_training_suitability=(
+            "Identifier/prefix ('M' vs 'C') only; use for graph edges & causal history."
+        ),
         leakage_risk="High memorization/leakage risk if encoded directly.",
     ),
     DataDictionaryEntry(
         column_name="oldbalanceDest",
         data_type="float64",
-        business_meaning="Recipient balance before transaction (often 0.0 for 'M...' merchant accounts).",
+        business_meaning=(
+            "Recipient balance before transaction (often 0.0 for 'M...' merchant accounts)."
+        ),
         example_values="0.00, 21182.00",
-        missing_value_behavior="Required finite non-negative float; 0.0 on 'M*' accounts reflects unrecorded merchant balances.",
+        missing_value_behavior=(
+            "Required finite non-negative float; 0.0 on 'M*' reflects unrecorded balances."
+        ),
         available_before_authorization=True,
         model_training_suitability="Eligible with caution due to unrecorded merchant balances.",
         leakage_risk="Low as pre-tx value, though merchant prefix must be considered.",
@@ -212,18 +238,24 @@ DATA_DICTIONARY: tuple[DataDictionaryEntry, ...] = (
         example_values="0.00, 40392.41",
         missing_value_behavior="Required finite float; unrecorded (0.0) for merchant destinations.",
         available_before_authorization=False,
-        model_training_suitability="EXCLUDED from pre-authorization models; preserved for retrospective EDA only.",
+        model_training_suitability=(
+            "EXCLUDED from pre-authorization models; preserved for retrospective EDA only."
+        ),
         leakage_risk="CRITICAL: post-transaction state unavailable prior to authorization.",
     ),
     DataDictionaryEntry(
         column_name="isFraud",
         data_type="int8",
-        business_meaning="Target label indicating simulated fraudulent behavior (1) vs genuine (0).",
+        business_meaning=(
+            "Target label indicating simulated fraudulent behavior (1) vs genuine (0)."
+        ),
         example_values="0, 1",
         missing_value_behavior="Required binary integer (0 or 1).",
         available_before_authorization=False,
         model_training_suitability="TARGET VARIABLE ONLY.",
-        leakage_risk="TOTAL LEAKAGE if included in features or historical label aggregates unavailable at scoring time.",
+        leakage_risk=(
+            "TOTAL LEAKAGE if included in features or unavailable label aggregates."
+        ),
     ),
     DataDictionaryEntry(
         column_name="isFlaggedFraud",
@@ -232,7 +264,9 @@ DATA_DICTIONARY: tuple[DataDictionaryEntry, ...] = (
         example_values="0, 1",
         missing_value_behavior="Required binary integer (0 or 1).",
         available_before_authorization=False,
-        model_training_suitability="EXCLUDED from model inputs; kept for baseline/EDA comparison only.",
+        model_training_suitability=(
+            "EXCLUDED from model inputs; kept for baseline/EDA comparison only."
+        ),
         leakage_risk="HIGH: legacy simulator policy flag causes shortcut learning.",
     ),
 )

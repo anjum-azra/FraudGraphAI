@@ -7,6 +7,9 @@ import { TopBar } from "./TopBar";
 
 const ROUTE_TITLES: Record<string, string> = {
   "/": "System Overview",
+  "/datasets": "Dataset Intelligence & EDA",
+  "/features": "Feature Intelligence & Registry",
+  "/models": "Model Intelligence & Evaluation",
   "/audit-logs": "Security & Governance Audit Logs",
   "/settings": "User Settings & Access Management",
 };

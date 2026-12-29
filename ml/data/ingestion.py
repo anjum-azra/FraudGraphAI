@@ -115,7 +115,10 @@ def ingest_paysim_csv(
     profile: ProfileType = "lightweight",
     chunk_size: int = 100_000,
     max_rows: int | None = 250_000,
-    disclosure: str = "PaySim contains simulated mobile money transactions, not actual private banking records.",
+    disclosure: str = (
+        "PaySim contains simulated mobile money transactions, "
+        "not actual private banking records."
+    ),
 ) -> IngestionResult:
     """Ingest PaySim CSV in chunks, optionally applying contiguous time-step sampling."""
     start = time.perf_counter()
@@ -207,7 +210,9 @@ def ingest_paysim_csv(
             writer.write_table(table)
             retained_rows += len(coerced)
 
-            if stop_after_step is not None and (max_step is not None and max_step >= stop_after_step):
+            if stop_after_step is not None and (
+                max_step is not None and max_step >= stop_after_step
+            ):
                 # Continue scanning only if next chunk could still have steps <= stop_after_step
                 last_chunk_max = pd.to_numeric(chunk["step"], errors="coerce").max()
                 if pd.notna(last_chunk_max) and float(last_chunk_max) > stop_after_step:
@@ -223,7 +228,9 @@ def ingest_paysim_csv(
         logger.warning("Detected non-numeric values during ingestion: %s", total_invalid_type_cells)
 
     sampling_method = (
-        "contiguous_earliest_time_step_groups" if profile == "lightweight" else "full_dataset_stream"
+        "contiguous_earliest_time_step_groups"
+        if profile == "lightweight"
+        else "full_dataset_stream"
     )
     sampling_notes = (
         f"Retained complete contiguous time steps {min_step}..{max_step} "

@@ -1,0 +1,116 @@
+{
+  "sampling": {
+    "edges_loaded": 25000,
+    "nodes_loaded": 40397,
+    "sampling_method": "Contiguous steps 1..24; capped at first 25,000 edges for bounded memory"
+  },
+  "unique_nodes": 40397,
+  "transaction_edges": 25000,
+  "unique_account_relationships": 25000,
+  "repeated_relationship_edges": 0,
+  "in_degree_distribution": {
+    "min": 0.0,
+    "median": 0.0,
+    "mean": 0.6189,
+    "p95": 1.0,
+    "max": 71.0
+  },
+  "out_degree_distribution": {
+    "min": 0.0,
+    "median": 1.0,
+    "mean": 0.6189,
+    "p95": 1.0,
+    "max": 1.0
+  },
+  "top_in_degree_accounts": [
+    {
+      "account": "C985934102",
+      "in_degree": 71
+    },
+    {
+      "account": "C1286084959",
+      "in_degree": 60
+    },
+    {
+      "account": "C1590550415",
+      "in_degree": 58
+    },
+    {
+      "account": "C248609774",
+      "in_degree": 56
+    },
+    {
+      "account": "C2083562754",
+      "in_degree": 56
+    },
+    {
+      "account": "C977993101",
+      "in_degree": 55
+    },
+    {
+      "account": "C1360767589",
+      "in_degree": 53
+    },
+    {
+      "account": "C665576141",
+      "in_degree": 51
+    },
+    {
+      "account": "C451111351",
+      "in_degree": 50
+    },
+    {
+      "account": "C1899073220",
+      "in_degree": 49
+    }
+  ],
+  "top_out_degree_accounts": [
+    {
+      "account": "C1231006815",
+      "out_degree": 1
+    },
+    {
+      "account": "C1666544295",
+      "out_degree": 1
+    },
+    {
+      "account": "C1305486145",
+      "out_degree": 1
+    },
+    {
+      "account": "C840083671",
+      "out_degree": 1
+    },
+    {
+      "account": "C2048537720",
+      "out_degree": 1
+    },
+    {
+      "account": "C90045638",
+      "out_degree": 1
+    },
+    {
+      "account": "C154988899",
+      "out_degree": 1
+    },
+    {
+      "account": "C1912850431",
+      "out_degree": 1
+    },
+    {
+      "account": "C1265012928",
+      "out_degree": 1
+    },
+    {
+      "account": "C712410124",
+      "out_degree": 1
+    }
+  ],
+  "weakly_connected_components_count": 15397,
+  "largest_wcc_size": 72,
+  "interpretation_note": "High degree centrality often reflects legitimate merchant or settlement hubs, not automatic fraud. Multi-hop and temporal patterns are evaluated in later modules.",
+  "visualizations": [
+    "reports\\figures\\14_account_network_sample.png",
+    "reports\\figures\\15_graph_degree_distribution.png"
+  ]
+}

@@ -1,0 +1,44 @@
+# FraudGraph AI — Module 5 Unsupervised Anomaly Detection Configuration
+
+random_seed: 42
+profile: "lightweight"
+
+paths:
+  feature_manifest: "data/processed/features/v1/feature_manifest.json"
+  feature_registry: "data/processed/features/v1/feature_registry.json"
+  preprocessing_pipeline: "artifacts/preprocessing/preprocessing_pipeline.joblib"
+  supervised_model_dir: "artifacts/models/selected_model_v1"
+  anomaly_dir: "artifacts/anomaly"
+  reports_dir: "reports/anomaly"
+  figures_dir: "reports/anomaly/figures"
+
+feature_groups:
+  primary_group: "D_relationship_enhanced"
+  comparison_groups:
+    - "A_transaction_baseline"
+    - "B_transaction_and_temporal"
+    - "C_behavioral_enhanced"
+    - "D_relationship_enhanced"
+    - "no_balance_ablation"
+
+detectors:
+  isolation_forest:
+    n_estimators: 100
+    max_samples: 2048
+    contamination: "auto"
+    n_jobs: 2
+  local_outlier_factor:
+    n_neighbors: 25
+    max_train_rows: 15000
+    contamination: "auto"
+    n_jobs: 2
+  statistical_baseline:
+    clip_z: 10.0
+    iqr_scale: 1.5
+
+thresholding:
+  training_percentiles: [95.0, 99.0, 99.5, 99.9]
+  max_alert_rate_pct: 1.0
+  cost_fp: 1.0
+  cost_fn: 25.0
+  selection_strategy: "validation_cost_within_budget"

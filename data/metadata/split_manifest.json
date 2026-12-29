@@ -1,0 +1,69 @@
+{
+  "dataset_version": "paysim-lightweight",
+  "source_sha256": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
+  "created_at_utc": "2026-12-28T09:01:43.032829+00:00",
+  "split_config": {
+    "method": "chronological_complete_step_groups",
+    "target_ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "step_column": "step",
+    "target_column": "isFraud",
+    "natural_imbalance_preserved": true
+  },
+  "time_boundaries": {
+    "train_steps": [
+      1,
+      12
+    ],
+    "val_steps": [
+      13,
+      13
+    ],
+    "test_steps": [
+      14,
+      14
+    ]
+  },
+  "partitions": {
+    "train": {
+      "name": "train",
+      "row_count": 182111,
+      "row_share": 0.6974,
+      "step_min": 1,
+      "step_max": 12,
+      "unique_steps": 12,
+      "fraud_count": 141,
+      "genuine_count": 181970,
+      "fraud_rate": 0.000774,
+      "output_path": "data\\processed\\train.parquet"
+    },
+    "val": {
+      "name": "val",
+      "row_count": 37515,
+      "row_share": 0.1437,
+      "step_min": 13,
+      "step_max": 13,
+      "unique_steps": 1,
+      "fraud_count": 14,
+      "genuine_count": 37501,
+      "fraud_rate": 0.000373,
+      "output_path": "data\\processed\\val.parquet"
+    },
+    "test": {
+      "name": "test",
+      "row_count": 41485,
+      "row_share": 0.1589,
+      "step_min": 14,
+      "step_max": 14,
+      "unique_steps": 1,
+      "fraud_count": 12,
+      "genuine_count": 41473,
+      "fraud_rate": 0.000289,
+      "output_path": "data\\processed\\test.parquet"
+    }
+  },
+  "warnings": []
+}

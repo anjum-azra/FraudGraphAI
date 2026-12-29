@@ -107,3 +107,475 @@ export interface UserUpdateInput {
   role?: UserRole;
   is_active?: boolean;
 }
+
+export interface DatasetStatusResponse {
+  dataset_name: string;
+  display_name: string;
+  source_url: string;
+  is_synthetic: boolean;
+  disclosure: string;
+  raw_dataset_present: boolean;
+  processed: boolean;
+  profile: string | null;
+  source_sha256: string | null;
+  retained_rows: number | null;
+  raw_rows_scanned: number | null;
+  sampling_method: string | null;
+  ingested_at_utc: string | null;
+  available_artifacts: Record<string, boolean>;
+}
+
+export interface DatasetSummaryResponse {
+  overview: {
+    dataset_label: string;
+    total_transactions: number;
+    total_columns: number;
+    memory_usage_mb: number;
+    unique_orig_accounts: number;
+    unique_dest_accounts: number;
+    step_min: number;
+    step_max: number;
+    unique_steps: number;
+    missing_values_total: number;
+    duplicate_rows: number;
+    fraudulent_transactions: number;
+    genuine_transactions: number;
+    overall_fraud_rate: number;
+    overall_fraud_pct: number;
+  };
+  class_imbalance: {
+    genuine_count: number;
+    fraud_count: number;
+    fraud_to_genuine_ratio: string;
+    fraud_prevalence_pct: number;
+    genuine_pct: number;
+    why_accuracy_is_misleading: string;
+  };
+  amount_analysis: {
+    min: number;
+    max: number;
+    mean: number;
+    median: number;
+    std: number;
+    quantiles: Record<string, number>;
+    high_value_above_p99_count: number;
+    fraud_amount_mean: number;
+    fraud_amount_median: number;
+    genuine_amount_mean: number;
+    genuine_amount_median: number;
+  };
+  balance_analysis: Record<string, unknown>;
+  graph_exploration: {
+    unique_nodes: number;
+    transaction_edges: number;
+    unique_account_relationships: number;
+    repeated_relationship_edges: number;
+    in_degree_distribution: Record<string, number>;
+    out_degree_distribution: Record<string, number>;
+    weakly_connected_components_count: number;
+    largest_wcc_size: number;
+    sampling: Record<string, unknown>;
+    interpretation_note: string;
+  } | null;
+}
+
+export interface DatasetQualityResponse {
+  dataset_label: string;
+  total_rows: number;
+  total_columns: number;
+  validation_passed: boolean;
+  hard_error_count: number;
+  invalid_data: Record<string, unknown>;
+  valid_unusual_data: {
+    exact_duplicate_rows: number;
+    exact_duplicate_pct: number;
+    zero_amount_rows: number;
+    zero_amount_pct: number;
+  };
+  potential_fraud_indicators: {
+    transfer_or_cash_out_rows: number;
+    transfer_or_cash_out_pct: number;
+    full_origin_balance_drain_rows: number;
+    full_origin_balance_drain_pct: number;
+  };
+  simulator_behavior: {
+    origin_balance_math_mismatch_rows: number;
+    origin_balance_math_mismatch_pct: number;
+    dest_balance_math_mismatch_rows: number;
+    dest_balance_math_mismatch_pct: number;
+    merchant_dest_zero_balance_rows: number;
+    merchant_dest_zero_balance_pct: number;
+    note: string;
+  };
+}
+
+export interface TransactionTypeStat {
+  type: string;
+  transaction_count: number;
+  share_of_transactions_pct: number;
+  total_amount: number;
+  average_amount: number;
+  median_amount: number;
+  fraud_count: number;
+  within_type_fraud_rate_pct: number;
+  share_of_all_fraud_pct: number;
+  fraudulent_amount_sum: number;
+}
+
+export interface TransactionTypesResponse {
+  dataset_label: string;
+  items: TransactionTypeStat[];
+}
+
+export interface TemporalStepPoint {
+  step: number;
+  tx_count: number;
+  fraud_count: number;
+  fraud_rate_pct: number;
+  total_amount: number;
+}
+
+export interface TemporalAnalysisResponse {
+  dataset_label: string;
+  note: string;
+  step_count: number;
+  peak_volume_step: TemporalStepPoint | null;
+  peak_fraud_step: TemporalStepPoint | null;
+  unusual_volume_spike_steps: number[];
+  series: TemporalStepPoint[];
+}
+
+export interface SplitPartitionInfo {
+  name: string;
+  row_count: number;
+  row_share: number;
+  step_min: number;
+  step_max: number;
+  unique_steps: number;
+  fraud_count: number;
+  genuine_count: number;
+  fraud_rate: number;
+}
+
+export interface DatasetSplitsResponse {
+  dataset_version: string;
+  source_sha256: string;
+  created_at_utc: string;
+  split_config: Record<string, unknown>;
+  time_boundaries: Record<string, number[]>;
+  partitions: Record<string, SplitPartitionInfo>;
+  warnings: string[];
+}
+
+export interface FeatureStatusResponse {
+  feature_version: string;
+  generated: boolean;
+  profile: string | null;
+  feature_count: number | null;
+  row_counts: Record<string, number> | null;
+  dataset_version: string | null;
+  original_dataset_sha256: string | null;
+  generated_at_utc: string | null;
+  available_artifacts: Record<string, boolean>;
+}
+
+export interface FeatureSummaryResponse {
+  feature_version: string;
+  feature_count: number;
+  row_counts: Record<string, number>;
+  category_counts: Record<string, number>;
+  preprocessing_version: string;
+  profile: string;
+}
+
+export interface FeatureRegistryItem {
+  name: string;
+  category: string;
+  description: string;
+  formula: string;
+  dtype: string;
+  historical_window: string;
+  leakage_risk: string;
+}
+
+export interface FeatureRegistryResponse {
+  version: string;
+  feature_count: number;
+  features: FeatureRegistryItem[];
+}
+
+export interface FeatureGroupsResponse {
+  version: string;
+  groups: Record<
+    string,
+    {
+      description: string;
+      feature_count: number;
+      features: string[];
+      reserved?: boolean;
+    }
+  >;
+}
+
+export interface FeatureQualityResponse {
+  partition: string;
+  row_count: number;
+  feature_count: number;
+  missing_value_pct: Record<string, number>;
+  infinite_value_counts: Record<string, number>;
+  constant_features: string[];
+  near_constant_features: string[];
+  duplicate_feature_pairs: string[][];
+  high_correlation_pairs: Array<{
+    feature_a: string;
+    feature_b: string;
+    abs_pearson_r: number;
+  }>;
+  cold_start_stats: {
+    origin_cold_start_pct: number;
+    destination_cold_start_pct: number;
+  };
+  group_dimensionality: Record<string, number>;
+  sample_numeric_distributions: Record<
+    string,
+    { min: number; median: number; mean: number; std: number; max: number }
+  >;
+  zero_sparsity_pct_top15: Record<string, number>;
+  note: string;
+}
+
+export interface FeatureBenchmarksResponse {
+  profile: string;
+  feature_version: string;
+  transactions_processed: number;
+  split_counts: Record<string, number>;
+  generated_feature_count: number;
+  execution_duration_seconds: number;
+  throughput_tx_per_second: number;
+  peak_traced_memory_mb: number;
+  state_summary: Record<string, number>;
+  output_sizes_mb: Record<string, number>;
+  measured_at_utc: string;
+}
+
+export interface ClassificationMetrics {
+  threshold: number;
+  pr_auc: number;
+  pr_auc_definition: string;
+  roc_auc: number;
+  precision: number;
+  recall: number;
+  f1_score: number;
+  accuracy: number;
+  balanced_accuracy: number;
+  fpr: number;
+  fnr: number;
+  brier_score: number;
+  expected_cost_loss: number;
+  cost_fp: number;
+  cost_fn: number;
+  predicted_alerts: number;
+  missed_fraud: number;
+  confusion_matrix: {
+    tp: number;
+    fp: number;
+    tn: number;
+    fn: number;
+  };
+}
+
+export interface InferenceBenchmark {
+  batch_rows: number;
+  batch_duration_ms: number;
+  batch_throughput_tx_per_sec: number;
+  single_samples: number;
+  latency_p50_ms: number;
+  latency_p95_ms: number;
+  latency_p99_ms: number;
+}
+
+export interface CandidateModelRow {
+  model_id: string;
+  model_key: string;
+  display_name: string;
+  imbalance_strategy: string;
+  requires_scaling: boolean;
+  best_params: Record<string, unknown>;
+  training_duration_seconds: number;
+  artifact_size_mb: number;
+  validation_metrics: ClassificationMetrics;
+  inference_benchmark: InferenceBenchmark;
+}
+
+export interface SelectedModelArtifact {
+  model_id: string;
+  model_version: string;
+  source_candidate_id: string;
+  model_key: string;
+  display_name: string;
+  imbalance_strategy: string;
+  requires_scaling: boolean;
+  calibration_method: string;
+  selected_threshold: number;
+  training_duration_seconds: number;
+  artifact_size_mb: number;
+  artifact_sha256: string;
+  validation_metrics: ClassificationMetrics;
+  test_metrics: ClassificationMetrics;
+  inference_benchmark: InferenceBenchmark;
+}
+
+export interface ModelStatusResponse {
+  profile: string | null;
+  trained: boolean;
+  selected_model_id: string | null;
+  selected_candidate_id: string | null;
+  dataset_version: string | null;
+  feature_version: string | null;
+  updated_at_utc: string | null;
+  available_artifacts: Record<string, boolean>;
+}
+
+export interface ModelVersionsResponse {
+  profile: string;
+  dataset_version: string;
+  feature_version: string;
+  updated_at_utc: string;
+  selected_model_id: string;
+  selected_candidate_id: string;
+  selected_model: SelectedModelArtifact;
+  models: CandidateModelRow[];
+}
+
+export interface ModelMetricsResponse {
+  profile: string;
+  dataset_version: string;
+  feature_version: string;
+  selected_model_id: string;
+  selected_candidate_id: string;
+  selected_model: SelectedModelArtifact;
+  candidate_models: CandidateModelRow[];
+}
+
+export interface ModelCurveSample {
+  pr_curve: Array<{ recall: number; precision: number }>;
+  roc_curve: Array<{ fpr: number; tpr: number }>;
+}
+
+export interface ModelComparisonResponse {
+  dataset_version: string;
+  feature_version: string;
+  selection_criterion: string;
+  selected_candidate_id: string;
+  selected_model: SelectedModelArtifact;
+  models: CandidateModelRow[];
+  validation_curves: Record<string, ModelCurveSample>;
+  test_curves: ModelCurveSample;
+}
+
+export interface CalibrationMethodResult {
+  brier_score: number;
+  mean_abs_calibration_error: number;
+  mean_predicted_prob: number;
+  observed_positive_rate: number;
+  reliability_bins: Array<{ mean_predicted: number; fraction_positive: number }>;
+}
+
+export interface ErrorBreakdownReport {
+  split: string;
+  threshold: number;
+  total_rows: number;
+  tp_count: number;
+  fp_count: number;
+  fn_count: number;
+  fp_mean_prob: number;
+  fn_mean_prob: number;
+  by_transaction_type: Array<{
+    type: string;
+    total: number;
+    actual_fraud: number;
+    tp: number;
+    fp: number;
+    fn: number;
+  }>;
+  by_amount_bucket: Array<{
+    bucket: string;
+    total: number;
+    actual_fraud: number;
+    tp: number;
+    fp: number;
+    fn: number;
+  }>;
+  cold_start_breakdown: Record<string, number>;
+  limitations: string[];
+}
+
+export interface ModelEvaluationResponse {
+  selected_model_id: string;
+  selected_candidate_id: string;
+  calibration: {
+    best_method: string;
+    selection_criterion: string;
+    methods: Record<string, CalibrationMethodResult>;
+    note: string;
+  };
+  error_analysis: {
+    validation: ErrorBreakdownReport;
+    test: ErrorBreakdownReport;
+  };
+}
+
+export interface ThresholdSweepPoint {
+  threshold: number;
+  precision: number;
+  recall: number;
+  f1_score: number;
+  fpr: number;
+  predicted_alerts: number;
+  missed_fraud: number;
+  expected_cost_loss: number;
+}
+
+export interface ThresholdAnalysisResponse {
+  selection_policy: string;
+  cost_fp: number;
+  cost_fn: number;
+  selected_threshold: number;
+  selected_validation_metrics: ThresholdSweepPoint;
+  best_f1_threshold: number;
+  best_f1_validation_metrics: ThresholdSweepPoint;
+  default_05_validation_metrics: ThresholdSweepPoint;
+  sweep: ThresholdSweepPoint[];
+}
+
+export interface AblationResponse {
+  base_model: string;
+  groups: Array<{
+    group_name: string;
+    base_model: string;
+    feature_count: number;
+    training_duration_seconds: number;
+    validation_pr_auc: number;
+    validation_roc_auc: number;
+    validation_f1: number;
+    validation_brier: number;
+  }>;
+}
+
+export interface ModelBenchmarksResponse {
+  profile: string;
+  total_pipeline_duration_seconds: number;
+  peak_traced_memory_mb: number;
+  split_sizes: Record<string, number>;
+  models: Array<
+    InferenceBenchmark & {
+      model_id: string;
+      display_name: string;
+      training_duration_seconds: number;
+      artifact_size_mb: number;
+    }
+  >;
+  selected_model_test_latency: InferenceBenchmark;
+  figures: string[];
+  measured_at_utc: string;
+}

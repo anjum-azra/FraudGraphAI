@@ -25,7 +25,7 @@ def test_db_url(tmp_path: Path) -> str:
 
 
 @pytest.fixture()
-def test_settings(test_db_url: str) -> Settings:
+def test_settings(test_db_url: str, tmp_path: Path) -> Settings:
     """Build deterministic isolated test settings."""
     return Settings(
         app_env="test",
@@ -38,6 +38,7 @@ def test_settings(test_db_url: str) -> Settings:
         cors_origins="http://localhost:5173",
         rate_limit_requests_per_minute=200,
         auth_rate_limit_requests_per_minute=5,
+        dataset_artifacts_root=str(tmp_path / "empty_artifacts_root"),
     )
 
 

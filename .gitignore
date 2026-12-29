@@ -52,13 +52,16 @@ npm-debug.log*
 *.sqlite
 *.sqlite3
 data/raw/
+data/interim/
 data/processed/
 data/samples/*.csv
+*.parquet
 !data/README.md
 !data/.gitkeep
 
 # ML & Artifacts
 artifacts/models/
+artifacts/preprocessing/
 artifacts/shap/
 artifacts/reports/
 artifacts/benchmarks/*.json

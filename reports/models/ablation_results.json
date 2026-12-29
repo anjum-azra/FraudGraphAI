@@ -1,0 +1,65 @@
+{
+  "base_model": "lightgbm",
+  "groups": [
+    {
+      "group_name": "A_transaction_baseline",
+      "base_model": "lightgbm",
+      "feature_count": 17,
+      "training_duration_seconds": 29.872,
+      "validation_pr_auc": 0.003648,
+      "validation_roc_auc": 0.814139,
+      "validation_f1": 0.008976,
+      "validation_brier": 0.064747
+    },
+    {
+      "group_name": "B_transaction_and_temporal",
+      "base_model": "lightgbm",
+      "feature_count": 23,
+      "training_duration_seconds": 34.66,
+      "validation_pr_auc": 0.006223,
+      "validation_roc_auc": 0.874241,
+      "validation_f1": 0.015482,
+      "validation_brier": 0.037292
+    },
+    {
+      "group_name": "C_behavioral_enhanced",
+      "base_model": "lightgbm",
+      "feature_count": 105,
+      "training_duration_seconds": 57.129,
+      "validation_pr_auc": 0.001887,
+      "validation_roc_auc": 0.819022,
+      "validation_f1": 0.004267,
+      "validation_brier": 0.149274
+    },
+    {
+      "group_name": "D_relationship_enhanced",
+      "base_model": "lightgbm",
+      "feature_count": 113,
+      "training_duration_seconds": 61.937,
+      "validation_pr_auc": 0.001887,
+      "validation_roc_auc": 0.819022,
+      "validation_f1": 0.004267,
+      "validation_brier": 0.149274
+    },
+    {
+      "group_name": "no_balance_ablation",
+      "base_model": "lightgbm",
+      "feature_count": 105,
+      "training_duration_seconds": 44.017,
+      "validation_pr_auc": 0.000373,
+      "validation_roc_auc": 0.448108,
+      "validation_f1": 0.0,
+      "validation_brier": 0.094629
+    },
+    {
+      "group_name": "no_absolute_time_ablation",
+      "base_model": "lightgbm",
+      "feature_count": 110,
+      "training_duration_seconds": 62.64,
+      "validation_pr_auc": 0.001887,
+      "validation_roc_auc": 0.819022,
+      "validation_f1": 0.004267,
+      "validation_brier": 0.149274
+    }
+  ]
+}

@@ -227,7 +227,10 @@ def save_quality_reports(
         "",
         f"- **Total Rows Checked:** {report['total_rows']:,}",
         f"- **Total Columns:** {report['total_columns']}",
-        f"- **Validation Passed (Zero Hard Errors):** `{report['validation_passed']}` ({report['hard_error_count']} hard errors)",
+        (
+            f"- **Validation Passed (Zero Hard Errors):** `{report['validation_passed']}` "
+            f"({report['hard_error_count']} hard errors)"
+        ),
         "",
         "## 1. Invalid Data Checks",
         f"- Missing columns: `{inv['missing_columns']}`",
@@ -243,17 +246,38 @@ def save_quality_reports(
         f"- Invalid account IDs: `{inv['invalid_account_id_counts']}`",
         "",
         "## 2. Valid Unusual Data",
-        f"- Exact duplicate rows: {unusual['exact_duplicate_rows']:,} ({unusual['exact_duplicate_pct']}%)",
+        (
+            f"- Exact duplicate rows: {unusual['exact_duplicate_rows']:,} "
+            f"({unusual['exact_duplicate_pct']}%)"
+        ),
         f"- Zero-amount rows: {unusual['zero_amount_rows']:,} ({unusual['zero_amount_pct']}%)",
         "",
         "## 3. Potential Fraud Indicators (Preserved Intact)",
-        f"- TRANSFER / CASH_OUT rows: {ind['transfer_or_cash_out_rows']:,} ({ind['transfer_or_cash_out_pct']}%)",
-        f"- Full origin balance drain rows: {ind['full_origin_balance_drain_rows']:,} ({ind['full_origin_balance_drain_pct']}%)",
+        (
+            f"- TRANSFER / CASH_OUT rows: {ind['transfer_or_cash_out_rows']:,} "
+            f"({ind['transfer_or_cash_out_pct']}%)"
+        ),
+        (
+            f"- Full origin balance drain rows: {ind['full_origin_balance_drain_rows']:,} "
+            f"({ind['full_origin_balance_drain_pct']}%)"
+        ),
         "",
         "## 4. Simulator-Specific Behavior (Preserved Intact)",
-        f"- Origin balance math mismatches: {sim['origin_balance_math_mismatch_rows']:,} ({sim['origin_balance_math_mismatch_pct']}%)",
-        f"- Destination balance math mismatches: {sim['dest_balance_math_mismatch_rows']:,} ({sim['dest_balance_math_mismatch_pct']}%)",
-        f"- Merchant destination zero balances (`M*`): {sim['merchant_dest_zero_balance_rows']:,} ({sim['merchant_dest_zero_balance_pct']}%)",
+        (
+            f"- Origin balance math mismatches: "
+            f"{sim['origin_balance_math_mismatch_rows']:,} "
+            f"({sim['origin_balance_math_mismatch_pct']}%)"
+        ),
+        (
+            f"- Destination balance math mismatches: "
+            f"{sim['dest_balance_math_mismatch_rows']:,} "
+            f"({sim['dest_balance_math_mismatch_pct']}%)"
+        ),
+        (
+            f"- Merchant destination zero balances (`M*`): "
+            f"{sim['merchant_dest_zero_balance_rows']:,} "
+            f"({sim['merchant_dest_zero_balance_pct']}%)"
+        ),
         "",
         f"> {sim['note']}",
     ]

@@ -1,0 +1,151 @@
+{
+  "profile": "lightweight",
+  "total_pipeline_duration_seconds": 1054.313,
+  "peak_traced_memory_mb": 399.04,
+  "split_sizes": {
+    "train": 182111,
+    "validation": 37515,
+    "test": 41485
+  },
+  "models": [
+    {
+      "model_id": "dummy_weighted_v1",
+      "display_name": "Dummy Classifier (Prior Baseline)",
+      "training_duration_seconds": 0.084,
+      "artifact_size_mb": 0.0006,
+      "batch_rows": 37515,
+      "batch_duration_ms": 6.583,
+      "batch_throughput_tx_per_sec": 5699029.22,
+      "single_samples": 200,
+      "latency_p50_ms": 5.2792,
+      "latency_p95_ms": 32.8793,
+      "latency_p99_ms": 131.3866
+    },
+    {
+      "model_id": "logistic_regression_weighted_v1",
+      "display_name": "Logistic Regression (Balanced)",
+      "training_duration_seconds": 64.99,
+      "artifact_size_mb": 0.0012,
+      "batch_rows": 37515,
+      "batch_duration_ms": 8.169,
+      "batch_throughput_tx_per_sec": 4592586.23,
+      "single_samples": 200,
+      "latency_p50_ms": 0.8893,
+      "latency_p95_ms": 1.3123,
+      "latency_p99_ms": 1.73
+    },
+    {
+      "model_id": "logistic_regression_unweighted_v1",
+      "display_name": "Logistic Regression (Unweighted)",
+      "training_duration_seconds": 9.716,
+      "artifact_size_mb": 0.0012,
+      "batch_rows": 37515,
+      "batch_duration_ms": 9.763,
+      "batch_throughput_tx_per_sec": 3842726.34,
+      "single_samples": 200,
+      "latency_p50_ms": 0.8966,
+      "latency_p95_ms": 1.048,
+      "latency_p99_ms": 1.2565
+    },
+    {
+      "model_id": "random_forest_weighted_v1",
+      "display_name": "Random Forest (Balanced)",
+      "training_duration_seconds": 106.413,
+      "artifact_size_mb": 1.128,
+      "batch_rows": 37515,
+      "batch_duration_ms": 398.281,
+      "batch_throughput_tx_per_sec": 94192.24,
+      "single_samples": 200,
+      "latency_p50_ms": 90.8163,
+      "latency_p95_ms": 104.7398,
+      "latency_p99_ms": 150.4913
+    },
+    {
+      "model_id": "random_forest_unweighted_v1",
+      "display_name": "Random Forest (Unweighted)",
+      "training_duration_seconds": 89.967,
+      "artifact_size_mb": 0.7216,
+      "batch_rows": 37515,
+      "batch_duration_ms": 308.629,
+      "batch_throughput_tx_per_sec": 121553.51,
+      "single_samples": 200,
+      "latency_p50_ms": 90.8237,
+      "latency_p95_ms": 184.3783,
+      "latency_p99_ms": 488.8206
+    },
+    {
+      "model_id": "xgboost_weighted_v1",
+      "display_name": "XGBoost (Weighted)",
+      "training_duration_seconds": 120.971,
+      "artifact_size_mb": 0.2735,
+      "batch_rows": 37515,
+      "batch_duration_ms": 315.734,
+      "batch_throughput_tx_per_sec": 118818.52,
+      "single_samples": 200,
+      "latency_p50_ms": 1.4147,
+      "latency_p95_ms": 1.5828,
+      "latency_p99_ms": 2.1808
+    },
+    {
+      "model_id": "xgboost_unweighted_v1",
+      "display_name": "XGBoost (Unweighted)",
+      "training_duration_seconds": 94.115,
+      "artifact_size_mb": 0.222,
+      "batch_rows": 37515,
+      "batch_duration_ms": 227.498,
+      "batch_throughput_tx_per_sec": 164902.48,
+      "single_samples": 200,
+      "latency_p50_ms": 1.414,
+      "latency_p95_ms": 1.6429,
+      "latency_p99_ms": 2.1996
+    },
+    {
+      "model_id": "lightgbm_weighted_v1",
+      "display_name": "LightGBM (Weighted)",
+      "training_duration_seconds": 71.398,
+      "artifact_size_mb": 0.2223,
+      "batch_rows": 37515,
+      "batch_duration_ms": 314.339,
+      "batch_throughput_tx_per_sec": 119345.52,
+      "single_samples": 200,
+      "latency_p50_ms": 3.5403,
+      "latency_p95_ms": 4.3866,
+      "latency_p99_ms": 13.0187
+    },
+    {
+      "model_id": "lightgbm_unweighted_v1",
+      "display_name": "LightGBM (Unweighted)",
+      "training_duration_seconds": 71.839,
+      "artifact_size_mb": 0.6724,
+      "batch_rows": 37515,
+      "batch_duration_ms": 456.75,
+      "batch_throughput_tx_per_sec": 82134.56,
+      "single_samples": 200,
+      "latency_p50_ms": 3.6055,
+      "latency_p95_ms": 4.5068,
+      "latency_p99_ms": 4.6596
+    }
+  ],
+  "selected_model_test_latency": {
+    "batch_rows": 41485,
+    "batch_duration_ms": 1362.194,
+    "batch_throughput_tx_per_sec": 30454.55,
+    "single_samples": 200,
+    "latency_p50_ms": 328.9951,
+    "latency_p95_ms": 558.4796,
+    "latency_p99_ms": 895.4661
+  },
+  "figures": [
+    "reports\\models\\figures\\01_model_performance_comparison.png",
+    "reports\\models\\figures\\02_precision_recall_curves.png",
+    "reports\\models\\figures\\03_roc_curves.png",
+    "reports\\models\\figures\\04_confusion_matrices.png",
+    "reports\\models\\figures\\05_threshold_precision_recall.png",
+    "reports\\models\\figures\\06_calibration_curves.png",
+    "reports\\models\\figures\\07_feature_group_ablation.png",
+    "reports\\models\\figures\\08_error_distribution_by_type.png",
+    "reports\\models\\figures\\09_training_duration_comparison.png",
+    "reports\\models\\figures\\10_prediction_latency_comparison.png"
+  ],
+  "measured_at_utc": "2026-12-28T10:44:54.074043+00:00"
+}

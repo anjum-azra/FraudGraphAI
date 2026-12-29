@@ -9,7 +9,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1.routers import audit, auth, health, system, users
+from app.api.v1.routers import anomaly, audit, auth, datasets, features, health, models, system, users
 from app.core.config import Settings, get_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging
@@ -91,6 +91,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     prefix = resolved_settings.api_v1_prefix
     app.include_router(health.router, prefix=prefix)
     app.include_router(auth.router, prefix=prefix)
+    app.include_router(datasets.router, prefix=prefix)
+    app.include_router(features.router, prefix=prefix)
+    app.include_router(models.router, prefix=prefix)
+    app.include_router(anomaly.router, prefix=prefix)
     app.include_router(system.router, prefix=prefix)
     app.include_router(users.router, prefix=prefix)
     app.include_router(audit.router, prefix=prefix)

@@ -58,6 +58,10 @@ class Settings(BaseSettings):
     rate_limit_requests_per_minute: int = Field(default=120, ge=1)
     auth_rate_limit_requests_per_minute: int = Field(default=10, ge=1)
 
+    # Dataset & Artifact Paths (Module 2)
+    dataset_config_path: str = Field(default="configs/data.yaml")
+    dataset_artifacts_root: str = Field(default=".")
+
     @field_validator("api_v1_prefix")
     @classmethod
     def normalize_prefix(cls, value: str) -> str:

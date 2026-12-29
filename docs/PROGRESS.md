@@ -1,6 +1,6 @@
 # Project Progress Tracker: FraudGraph AI
 
-**Current Phase:** Module 1 Verified — Module 2 Pre-Implementation Review (Blocked on PaySim Dataset Availability + Clarification Items)  
+**Current Phase:** Module 4 Complete & Verified on Real PaySim (`lightweight` profile) — Awaiting Explicit Approval for Module 5  
 **Last Updated:** 2026-12-28
 
 ---
@@ -10,16 +10,11 @@
 | Module | Scope | Status | Tests Passed | Notes / Blockers |
 |---|---|---|---|---|
 | **M0** | Architecture & Planning Docs (10 files) | `Completed (Approved)` | N/A (Docs) | Approved prior to Module 1. |
-| **M1** | Core Config, DB Schema & Alembic Migrations | `Completed (Verified Locally)` | Backend: `13/13` pytest, `ruff`, `mypy`; Frontend: `5/5` vitest, `eslint`, `tsc`, `prettier`, `vite build` | PostgreSQL & Docker not verified locally (neither installed on host). |
-| **M2** | Dataset Preparation & Exploratory Data Analysis | `Blocked (Pre-Implementation)` | — | Actual PaySim CSV not found locally and Kaggle credentials absent; minor doc-vs-M2-prompt clarifications identified. |
-| **M3** | Point-in-Time Feature Engineering Engine | `Not Started` | — | — |
-| **M4** | Graph Intelligence Engine (NetworkX / Neo4j) | `Not Started` | — | — |
-| **M5** | ML Training, Calibration, Risk Scoring & Benchmarks | `Not Started` | — | — |
-| **M6** | SHAP Explainability & Report Generator | `Not Started` | — | — |
-| **M7** | FastAPI Backend, Auth/RBAC, Rate Limit & APIs | `Not Started` | — | — |
-| **M8** | MLOps Control Plane (MLflow, DVC, Evidently, Prefect) | `Not Started` | — | — |
-| **M9** | React + TS Investigation Dashboard (15 Pages) | `Not Started` | — | — |
-| **M10** | Docker Compose, CI/CD & Final Verification | `Not Started` | — | — |
+| **M1** | Core Config, DB Schema & Alembic Migrations | `Completed (Verified Locally)` | `13/13` pytest, `5/5` vitest | PostgreSQL & Docker not verified locally (neither installed). |
+| **M2** | Dataset Preparation, Validation, EDA & Splitting | `Completed (Real PaySim Lightweight)` | `7/7` M2 pytest (`5` pipeline + `2` API), `2/2` dataset vitest | Executed on real PaySim CSV (`261,111` rows, steps `1..14`, `167` fraud). |
+| **M3** | Point-in-Time Feature Engineering Engine | `Completed (Real PaySim Lightweight)` | `7/7` M3 pytest (`5` unit/anti-leakage + `2` API), `2/2` feature vitest | `113` causal features generated (`410.312s`, `636.37 tx/s`, `1,911.67 MB` peak traced RAM). |
+| **M4** | ML Model Training & Evaluation | `Completed (Real PaySim Lightweight)` | `7/7` M4 pytest (`5` pipeline + `2` API), `2/2` model vitest | `9` candidate runs across `5` model families; `random_forest_unweighted_v1` + `isotonic` selected (`Val PR-AUC=0.79955`, `Test PR-AUC=0.99359`, `Test F1=0.9600`). |
+| **M5–M10** | Scoring, Explainability, Graph, MLOps, Dashboard, Packaging | `Not Started` | — | — |
 
 ---
 
@@ -27,31 +22,41 @@
 
 | Date | Decision | Rationale |
 |---|---|---|
-| 2026-12-16 | Keep PaySim and Elliptic strictly separated via dataset-specific adapters. | Incompatible entity semantics (account ledger vs. UTXO transaction DAG) and anonymized vs. monetary features. |
-| 2026-12-16 | Implement `NetworkXGraphStore` behind a `GraphStore` protocol with optional `Neo4jGraphStore`. | Satisfies Lightweight local execution without Docker/Neo4j while preserving clean upgrade path for Advanced profile. |
-| 2026-12-16 | Use deterministic grounded narrative templates for SHAP explanations. | Ensures zero hallucination, 100% auditability, and no external paid LLM API dependency. |
-| 2026-12-16 | Target Python `>=3.11,<3.13` in `pyproject.toml` (local Python 3.12.1 detected; Docker uses `python:3.11-slim`). | Ensures compatibility across local dev environment and specified Python 3.11 target runtime. |
-| 2026-12-28 | Use `HttpOnly` refresh cookie + double-submit `fg_csrf_token` header for browser auth, plus optional JSON `refresh_token` body for non-browser API clients. | Satisfies both Module 1 browser CSRF security and `docs/API_CONTRACTS.md` API flexibility without storing refresh tokens in `localStorage`. |
-| 2026-12-28 | Add `UTCDateTime` SQLAlchemy `TypeDecorator` in `backend/app/db/base.py`. | Prevents naive/aware `datetime` comparison errors across SQLite and PostgreSQL. |
+| 2026-12-16 | Keep PaySim and Elliptic strictly separated via dataset-specific adapters. | Incompatible entity semantics (account ledger vs. UTXO transaction DAG). |
+| 2026-12-16 | Implement `NetworkXGraphStore` behind a `GraphStore` protocol with optional `Neo4jGraphStore`. | Satisfies Lightweight local execution without Docker/Neo4j. |
+| 2026-12-28 | Align chronological split default to `70% / 15% / 15%` by complete `step` groups in `configs/data.yaml`. | Ensures strict step-boundary separation across Train/Val/Test. |
+| 2026-12-28 | Use Welford online statistics + bounded `72h` rolling `deque` per account in `HistoricalState`. | Guarantees $O(1)$ incremental memory and exact offline-batch vs. sequential-replay parity. |
+| 2026-12-28 | Store predictive `float32` feature Parquets separately from `*_metadata.parquet` (`tx_id`, `isFraud`, `nameOrig`, `nameDest`). | Prevents accidental target/identifier inclusion during Module 4 model training. |
+| 2026-12-28 | Freeze `random_forest_unweighted_v1` + `isotonic` calibration + `0.34` validation cost threshold as `selected_model_v1`. | Achieved highest validation PR-AUC (`0.8520` raw / `0.7996` calibrated) without precision collapse caused by extreme `scale_pos_weight=1291` weighting on LightGBM/LR. |
 
 ---
 
-## 3. Module 1 Completion Log
+## 3. Module 3 Completion Log
 
-- **Status:** Implemented & verified locally (SQLite lightweight profile).
-- **Automated Test & Check Results (Observed 2026-12-28):**
-  - `.\.venv\Scripts\python.exe -m ruff check backend/app backend/tests scripts` -> `All checks passed!`
-  - `.\.venv\Scripts\python.exe -m mypy backend/app` -> `Success: no issues found in 36 source files`
-  - `.\.venv\Scripts\python.exe -m pytest -v` -> `13 passed, 2 warnings in 16.17s`
-  - `.\.venv\Scripts\python.exe -m alembic -c backend/alembic.ini -x db_url=sqlite:///./data/fraudgraph_dev.db upgrade head` -> `Running upgrade  -> 0001_initial_auth_and_audit` (`0001_initial_auth_and_audit (head)`)
-  - Frontend (`frontend/`):
-    - `npm run format:check` -> `All matched files use Prettier code style!`
-    - `npm run lint` -> `0 errors, 2 warnings` (`react-refresh/only-export-components`)
-    - `npm run typecheck` (`tsc --noEmit`) -> exit `0`
-    - `npm test` (`vitest run`) -> `Test Files 1 passed (1), Tests 5 passed (5)`
-    - `npm run build` (`tsc -b && vite build`) -> `dist/assets/index-jFza3lbB.js 256.22 kB`, exit `0`
-- **Known Limitations & Unverified Items:**
-  - PostgreSQL (`psycopg`) live database connection and `docker compose up --build` are **NOT VERIFIED** because Docker and PostgreSQL are not installed on the local Windows machine.
-  - Remote GitHub Actions CI run is **NOT VERIFIED** (repo has not been pushed).
-  - Live interactive browser verification against running `uvicorn` + `vite` processes was not run interactively; HTTP/cookie/RBAC flows were verified via `FastAPI TestClient` and frontend flows via `Vitest` + `Testing Library` (`fetch` mocked in unit tests).
-- **Approval Status:** Awaiting user review & resolution of Module 2 dataset blocker before starting Module 2 implementation.
+- **Real PaySim Execution (`lightweight` profile):**
+  - `.\.venv\Scripts\python.exe scripts/run_module2_pipeline.py --profile lightweight` → `261,111` rows (`steps 1..14`, `167` fraud), `train=182,111` (`141` fraud), `val=37,515` (`14` fraud), `test=41,485` (`12` fraud).
+  - `.\.venv\Scripts\python.exe scripts/generate_features.py --profile lightweight` → `261,111` rows × `113` features in `410.312s` (`636.37 tx/s`, `1,911.67 MB` peak traced RAM).
+  - `.\.venv\Scripts\python.exe scripts/validate_features.py` → `status: valid` (zero NaNs/Infs, zero forbidden columns).
+  - `.\.venv\Scripts\python.exe scripts/benchmark_features.py --sample-rows 5000` → `4,388.81 tx/s` (`0.2279 ms` mean single-tx latency).
+- **Automated Verification (Observed 2026-12-28):**
+  - `.\.venv\Scripts\python.exe -m ruff check backend/app backend/tests ml scripts tests` → `All checks passed!`
+  - `.\.venv\Scripts\python.exe -m mypy backend/app ml` → `Success: no issues found in 66 source files`
+  - `.\.venv\Scripts\python.exe -m pytest -v` → **`27 passed, 13 warnings in 44.50s`**
+  - Frontend (`frontend/`): `prettier --check`, `eslint` (`0` errors), `tsc --noEmit`, `vitest run` (**`9/9` passed**), `vite build` (`dist/assets/index-YFF10dZK.js 278.60 kB`) all passed.
+- **Approval Status:** Stopped after Module 3; awaiting explicit approval before starting **Module 4**.
+
+---
+
+## 4. Module 4 Completion Log
+
+- **Real PaySim Execution (`lightweight` profile, `train=182,111`, `val=37,515`, `test=41,485`, `113` causal features):**
+  - `.\.venv\Scripts\python.exe scripts/train_models.py` → Trained `9` candidate runs across `5` model families (`dummy`, `logistic_regression`, `random_forest`, `xgboost`, `lightgbm`), ran `6` feature-group/shortcut ablations (`lightgbm`), fitted `sigmoid`/`isotonic` calibration strictly inside training CV, optimized `25:1` FN/FP cost threshold (`0.34`) on Validation, evaluated Held-Out Test **once**, and generated `10` Matplotlib/Seaborn plots in `1054.313s` (`399.04 MB` peak traced memory).
+  - **Frozen Selected Artifact (`artifacts/models/selected_model_v1`):** `Random Forest (Unweighted) [isotonic]`, SHA-256 `f291f1e86ffc5f54771c086defba12c7326f18934856a2e80860bba7efa575e9`, threshold `0.34`, Validation PR-AUC `0.79955` (`12 TP, 1 FP, 2 FN`), Held-Out Test PR-AUC `0.99359`, ROC-AUC `0.999998`, Precision `0.9231`, Recall `1.0000`, F1 `0.9600` (`12 TP, 1 FP, 41,472 TN, 0 FN`).
+  - `.\.venv\Scripts\python.exe scripts/evaluate_models.py` → Verified saved `selected_model_v1` metrics identically (`status: verified`).
+  - `.\.venv\Scripts\python.exe scripts/predict_transaction.py --raw-sample` → Verified raw cold-start `TRANSFER` scoring through Module 3 pipeline (`fraud_probability: 0.6381`, `predicted_label: 1`).
+- **Automated Verification (Observed 2026-12-28):**
+  - `.\.venv\Scripts\python.exe -m ruff check backend/app backend/tests ml scripts tests` → `All checks passed!`
+  - `.\.venv\Scripts\python.exe -m mypy backend/app ml` → `Success: no issues found in 77 source files`
+  - `.\.venv\Scripts\python.exe -m pytest -v` → **`34 passed, 40 warnings in 155.29s`**
+  - Frontend (`frontend/`): `prettier --check`, `eslint` (`0` errors), `tsc --noEmit`, `vitest run` (**`11/11` passed**), `vite build` (`dist/assets/index-D65VUoC1.js 297.27 kB`) all passed.
+- **Approval Status:** Stopped after Module 4; awaiting explicit approval before starting **Module 5**.

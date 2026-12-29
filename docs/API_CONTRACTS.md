@@ -70,6 +70,28 @@
 | `GET` | `/datasets/temporal-analysis` | Auth | Hourly simulated `step` volume, fraud frequency, fraud rate, and type trend series. |
 | `GET` | `/datasets/splits` | Auth | Chronological train/validation/test split boundaries, record counts, and fraud distribution. |
 
+### 3.2B Feature Intelligence & Artifacts (Read-Only, Module 3)
+| Method | Path | Role | Description |
+|---|---|---|---|
+| `GET` | `/features/status` | Auth | Feature generation status, version, row/feature counts, and artifact availability. |
+| `GET` | `/features/summary` | Auth | Feature count, category breakdown, preprocessing version, and profile. |
+| `GET` | `/features/registry` | Auth | Full versioned feature dictionary with formulas, windows, and leakage risk. |
+| `GET` | `/features/groups` | Auth | Ablation feature groups (`A`–`E` reserved) and simulator-robustness variants. |
+| `GET` | `/features/quality` | Auth | Training-partition feature quality diagnostics and cold-start statistics. |
+| `GET` | `/features/benchmarks` | Auth | Measured offline/online feature-generation duration, throughput, and memory metrics. |
+
+### 3.2b Model Intelligence & Evaluation (Module 4 — Implemented)
+| Method | Path | Role | Description |
+|---|---|---|---|
+| `GET` | `/models/status` | Auth | Training status, selected candidate ID, and Module 4 artifact availability. |
+| `GET` | `/models/versions` | Auth | Registered candidate model versions and frozen selected model metadata. |
+| `GET` | `/models/metrics` | Auth | Selected model validation/test metrics and candidate summary list. |
+| `GET` | `/models/comparison` | Auth | Candidate model comparison table plus validation and test PR/ROC curve samples. |
+| `GET` | `/models/evaluation` | Auth | Calibration reliability report and validation/test error breakdowns. |
+| `GET` | `/models/threshold-analysis` | Auth | Validation cost-sensitive threshold sweep and frozen decision cutoff. |
+| `GET` | `/models/ablation` | Auth | Controlled feature-group (`A`–`D`) and shortcut-robustness ablation metrics. |
+| `GET` | `/models/benchmarks` | Auth | Measured training duration, artifact footprint, and inference P50/P95/P99 latency. |
+
 ### 3.3 Transaction Ingestion & Replay Simulator
 | Method | Path | Role | Description |
 |---|---|---|---|

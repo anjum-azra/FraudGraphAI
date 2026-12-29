@@ -58,24 +58,16 @@ def split_chronologically_by_step(
 
     total_rows = int(len(df))
     cum_shares = step_counts.cumsum() / total_rows
-
-    # Choose step index boundaries closest to target cumulative proportions while leaving
-    # at least 1 complete step for validation and 1 complete step for test.
     n_steps = len(unique_steps)
-    train_end_idx = int((cum_shares - train_ratio).abs().iloc[: n_steps - 2].argmin())
     val_target_cum = train_ratio + val_ratio
-    val_search = (cum_shares.iloc[train_end_idx + 1 : n_steps - 1] - val_target_cum).abs()
-    val_end_idx = int(val_search.argmin()) + (train_end_idx + 1)
 
-    # Search returns label index on step_counts; map safely to integer positions
-    train_cutoff_step = int(unique_steps[unique_steps.index(train_end_idx)] if train_end_idx in unique_steps else unique_steps[0])
-    val_cutoff_step = int(unique_steps[unique_steps.index(val_end_idx)] if val_end_idx in unique_steps else unique_steps[-2])
-
-    # Recompute strictly via positional numpy arrays so step IDs don't confuse integer index
+    # Use positional numpy arrays so step IDs are never confused with array indices
     steps_arr = step_counts.index.to_numpy()
     cum_arr = cum_shares.to_numpy()
     pos_train = int((abs(cum_arr[: n_steps - 2] - train_ratio)).argmin())
-    pos_val = int((abs(cum_arr[pos_train + 1 : n_steps - 1] - val_target_cum)).argmin()) + pos_train + 1
+    pos_val = (
+        int((abs(cum_arr[pos_train + 1 : n_steps - 1] - val_target_cum)).argmin()) + pos_train + 1
+    )
 
     train_cutoff_step = int(steps_arr[pos_train])
     val_cutoff_step = int(steps_arr[pos_val])
